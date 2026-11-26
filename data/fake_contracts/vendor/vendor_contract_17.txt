@@ -1,0 +1,98 @@
+# VENDOR Agreement #17 — Paramount FinTech Services Ltd & Horizon Supply Chain India Ltd
+
+## 1. PARTIES & RECITALS
+
+This Agreement is entered into on 10 January 2025 at Gurugram, Haryana, India by and between:
+1. Paramount FinTech Services Ltd, a company incorporated under the laws of India, having its registered office at Gurugram, Haryana (CIN/LLPIN: L65990HR2014PLC052134, GSTIN: 06GGGGG6666G7Z2) ('First Party'); and
+2. Horizon Supply Chain India Ltd, having office / address at Gurugram, Haryana (ID: L63020DL2013PLC251892, GSTIN: 07NNNNN3456N4Z9) ('Second Party').
+
+## 2. DEFINITIONS & INTERPRETATION
+
+2.1 'Confidential Information' refers to all technical, business, legal, commercial, and financial data disclosed by one party to the other.
+2.2 'Applicable Law' means all statutes, enactments, acts of legislature or parliament, rules, and regulations in force in India.
+2.3 'Intellectual Property' means all patents, trademarks, copyrights, trade secrets, algorithms, and registered designs.
+
+## 3. SCOPE OF ENGAGEMENT
+
+The Second Party agrees to perform and deliver services, obligations, or covenants specified in Schedule A in accordance with industry benchmarks, high professional standards, and timelines mutually agreed.
+
+## 4. TERM AND DURATION
+
+This Agreement commences on 10 January 2025 (the 'Effective Date') and continues for an initial period of 3 year(s). Upon expiry of the initial term, the Agreement may be renewed by mutual written consent.
+
+## 5. FEES, INVOICING & PAYMENT TERMS
+
+The First Party shall pay invoices raised by the Second Party within 15 days of receipt. Late payments shall incur interest at 12% per annum.
+
+## 6. STATUTORY COMPLIANCE, TDS & GST
+
+All payments under this Agreement shall be subject to deduction of Tax at Source (TDS) at the rate of 10% pursuant to Section 194C of the Income Tax Act, 1961. Invoices shall clearly quote GSTIN: 06GGGGG6666G7Z2 and GSTIN: 07NNNNN3456N4Z9 with applicable Goods and Services Tax charged additionally.
+
+## 7. STAMP DUTY & REGISTRATION
+
+This Agreement shall be stamped in accordance with the provisions of the Haryana Stamp Act with a stamp duty of INR 200/- payable by the Company.
+
+## 8. CONFIDENTIALITY & NON-DISCLOSURE
+
+Each party agrees to hold the other party's Confidential Information in strictest confidence and not disclose such information to any third party for a period of 5 years following termination of this Agreement, except as required by judicial process.
+
+## 9. INTELLECTUAL PROPERTY & OWNERSHIP
+
+All works, inventions, designs, source code, and deliverables created under this Agreement shall constitute 'work made for hire' and ownership shall automatically vest in the First Party under Section 17 of the Copyright Act, 1957.
+
+## 10. NON-SOLICITATION & NON-COMPETITION
+
+During the term of this Agreement and for a period of 3 year(s) post-termination, the receiving party / employee shall not directly or indirectly engage in any business competing with the company within the territory of India. (Subject to Section 27 of the Indian Contract Act, 1872).
+
+## 11. DATA PRIVACY & PERSONAL DATA PROTECTION
+
+Both parties covenant to comply strictly with the Digital Personal Data Protection Act, 2023 (DPDP Act) and applicable Information Technology Rules. The data processor shall maintain robust ISO 27001 compliant technical security safeguards.
+
+## 12. REPRESENTATIONS AND WARRANTIES
+
+Each party represents and warrants that it has full corporate power, authority, and requisite approvals to execute, deliver, and perform its obligations under this Agreement and will comply with all anti-bribery regulations under the Prevention of Corruption Act, 1988.
+
+## 13. INDEMNIFICATION
+
+The Second Party shall indemnify, defend, and hold harmless the First Party, its directors, officers, and employees against any losses, third-party claims, damages, liabilities, costs, and legal fees pursuant to Sections 124 and 125 of the Indian Contract Act, 1872.
+
+## 14. LIMITATION OF LIABILITY
+
+The aggregate total liability of either party arising under or in connection with this Agreement shall be strictly capped at an amount equal to INR 50,00,000/-. In no event shall either party be liable for indirect, incidental, or consequential damages.
+
+## 15. TERMINATION & DEFAULT
+
+Either party may terminate this Agreement immediately upon written notice if the other party commits a material breach and fails to cure such breach within 15 days of written notice. The First Party may terminate for convenience with 30 days notice.
+
+## 16. DISPUTE RESOLUTION & ARBITRATION
+
+Any dispute or difference arising out of this Agreement shall be referred to arbitration in accordance with the Arbitration and Conciliation Act, 1996. The seat of arbitration shall be Gurugram, the venue shall be Gurugram, and proceedings shall be conducted in English before a sole arbitrator.
+
+## 17. GOVERNING LAW & JURISDICTION
+
+This Agreement shall be construed, interpreted, and governed in all respects by the laws of India. The High Court of Haryana at Gurugram shall have exclusive supervisory jurisdiction over matters arising from this Agreement.
+
+## 18. FORCE MAJEURE
+
+Neither party shall be liable for failure or delay in performing its obligations if caused by acts of God, flood, earthquake, war, riot, civil commotion, pandemic, epidemic, or governmental decree beyond reasonable control, provided written notice is furnished within 5 days.
+
+## 19. ASSIGNMENT & SUBCONTRACTING
+
+Neither party may assign, delegate, or subcontract its rights or obligations under this Agreement without the prior express written consent of the other party.
+
+## 20. NOTICE & COMMUNICATION
+
+All formal legal notices under this Agreement shall be given in writing via registered post or courier to the registered office addresses specified in Clause 1, with a courtesy electronic mail copy.
+
+## 21. SEVERABILITY
+
+If any provision of this Agreement is held to be invalid or unenforceable under Applicable Law, such provision shall be severed and the remaining provisions shall continue in full legal force and effect.
+
+## 22. ENTIRE AGREEMENT & AMENDMENTS
+
+This Agreement supersedes all prior agreements, negotiations, and discussions between the parties and constitutes the entire understanding. No amendment shall be binding unless executed in writing by authorized signatories.
+
+## 23. COUNTERPARTS & SIGNATURES
+
+This Agreement may be executed in counterparts and electronically via digital signatures pursuant to Section 5 of the Information Technology Act, 2000, each of which shall be deemed an original.
+

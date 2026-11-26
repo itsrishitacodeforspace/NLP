@@ -1,4 +1,5 @@
 """Page 1 — Executive summary."""
+
 from __future__ import annotations
 
 import html

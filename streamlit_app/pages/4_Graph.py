@@ -1,4 +1,5 @@
 """Page 4 — Graph explorer."""
+
 from __future__ import annotations
 
 import html
@@ -13,17 +14,17 @@ st.set_page_config(page_title="Graph · BharatContract AI", page_icon="🕸️",
 # Beautiful palette with high-contrast text-friendly colours.
 PALETTE = {
     "Contract": {"fill": "#1E3A8A", "border": "#1E40AF", "font": "#FFFFFF", "size": 40},
-    "Clause":   {"fill": "#0EA5E9", "border": "#0369A1", "font": "#FFFFFF", "size": 26},
+    "Clause": {"fill": "#0EA5E9", "border": "#0369A1", "font": "#FFFFFF", "size": 26},
     "Obligation": {"fill": "#10B981", "border": "#047857", "font": "#FFFFFF", "size": 22},
-    "Risk":     {"fill": "#EF4444", "border": "#B91C1C", "font": "#FFFFFF", "size": 22},
-    "Party":    {"fill": "#A855F7", "border": "#7E22CE", "font": "#FFFFFF", "size": 24},
+    "Risk": {"fill": "#EF4444", "border": "#B91C1C", "font": "#FFFFFF", "size": 22},
+    "Party": {"fill": "#A855F7", "border": "#7E22CE", "font": "#FFFFFF", "size": 24},
 }
 
 _RELATION_STYLE = {
-    "HAS_CLAUSE":   {"color": "#0EA5E9", "label": "contains"},
-    "IMPOSES":      {"color": "#10B981", "label": "imposes"},
-    "TRIGGERS":     {"color": "#EF4444", "label": "triggers"},
-    "HAS_PARTY":    {"color": "#A855F7", "label": "between"},
+    "HAS_CLAUSE": {"color": "#0EA5E9", "label": "contains"},
+    "IMPOSES": {"color": "#10B981", "label": "imposes"},
+    "TRIGGERS": {"color": "#EF4444", "label": "triggers"},
+    "HAS_PARTY": {"color": "#A855F7", "label": "between"},
     "HAS_OBLIGATION": {"color": "#10B981", "label": "imposes"},
 }
 
@@ -77,7 +78,8 @@ def main() -> None:
     filtered_nodes = [n for n in nodes if n["label"] in show_labels]
     filtered_ids = {n["id"] for n in filtered_nodes}
     filtered_edges = [
-        e for e in edges
+        e
+        for e in edges
         if e["source"] in filtered_ids and e["target"] in filtered_ids and e["type"] in show_rels
     ]
 
@@ -102,7 +104,9 @@ def main() -> None:
 
     g_nodes = []
     for n in filtered_nodes:
-        style = PALETTE.get(n["label"], {"fill": "#9CA3AF", "border": "#6B7280", "font": "#FFFFFF", "size": 20})
+        style = PALETTE.get(
+            n["label"], {"fill": "#9CA3AF", "border": "#6B7280", "font": "#FFFFFF", "size": 20}
+        )
         props = n.get("properties", {})
         tooltip = (
             f"<b>{html.escape(str(n['label']))}</b><br/>"

@@ -1,4 +1,5 @@
 """Page 5 — Risk review."""
+
 from __future__ import annotations
 
 import json
@@ -46,8 +47,8 @@ def main() -> None:
         # Count summary
         counts = {sev: sum(1 for r in risks if r.get("severity") == sev) for sev in severity_order}
         chips = " ".join(
-            f"<span style='background:{('#7C3AED' if s=='critical' else '#EF4444' if s=='high' else '#F59E0B' if s=='medium' else '#10B981')}22;"
-            f"color:{('#7C3AED' if s=='critical' else '#EF4444' if s=='high' else '#F59E0B' if s=='medium' else '#10B981')};"
+            f"<span style='background:{('#7C3AED' if s == 'critical' else '#EF4444' if s == 'high' else '#F59E0B' if s == 'medium' else '#10B981')}22;"
+            f"color:{('#7C3AED' if s == 'critical' else '#EF4444' if s == 'high' else '#F59E0B' if s == 'medium' else '#10B981')};"
             f"padding:4px 10px;border-radius:12px;margin:2px;font-weight:600;'>"
             f"{s.upper()}: {counts[s]}</span>"
             for s in ["critical", "high", "medium", "low"]
