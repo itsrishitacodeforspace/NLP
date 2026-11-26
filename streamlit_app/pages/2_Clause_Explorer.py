@@ -1,4 +1,5 @@
 """Page 2 — Clause explorer."""
+
 from __future__ import annotations
 
 import streamlit as st

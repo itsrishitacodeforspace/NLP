@@ -1,4 +1,5 @@
 """Page 3 — Obligation tracker."""
+
 from __future__ import annotations
 
 import pandas as pd
@@ -88,7 +89,7 @@ def main() -> None:
     chips = " ".join(
         f"<span style='background:{_RISK_COLOR.get(r, '#9CA3AF')}22;color:{_RISK_COLOR.get(r, '#9CA3AF')};"
         f"padding:4px 10px;border-radius:12px;margin:2px;font-weight:600;'>"
-        f"{_TYPE_ICON.get(t, '•')} {t}: {(view['Type']==t).sum()}</span>"
+        f"{_TYPE_ICON.get(t, '•')} {t}: {(view['Type'] == t).sum()}</span>"
         for t, r in [("obligation", "low"), ("right", "low"), ("prohibition", "low")]
     )
     if chips:

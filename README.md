@@ -2,7 +2,7 @@
 
 > Automated detection of dangerous clauses, missing stamp duties, arbitration risks, and hidden obligations in Indian and global legal contracts — **before you sign**.
 
-![Python](https://img.shields.io/badge/python-3.10%E2%80%933.12-blue) ![FastAPI](https://img.shields.io/badge/FastAPI-0.110-009688) ![Streamlit](https://img.shields.io/badge/Streamlit-1.31-FF4B4B) ![Neo4j](https://img.shields.io/badge/Neo4j-5.18-018bff)
+![CI](https://github.com/itsrishitacodeforspace/NLP/actions/workflows/ci.yml/badge.svg) ![Python](https://img.shields.io/badge/python-3.10%E2%80%933.12-blue) ![FastAPI](https://img.shields.io/badge/FastAPI-0.110-009688) ![Streamlit](https://img.shields.io/badge/Streamlit-1.31-FF4B4B) ![Next.js](https://img.shields.io/badge/Next.js-14.2-black) ![Neo4j](https://img.shields.io/badge/Neo4j-5.18-018bff) ![Ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)
 
 ---
 
@@ -270,6 +270,54 @@ You can run the entire demo (FastAPI + Streamlit + bundled sample) with **zero i
   `COPY . .`). They exist because `pyproject.toml` only packages
   `app`/`nlp`/`streamlit_app`; they are superseded by `nlp/*` and are locked
   to "identical" by `tests/test_no_stale_duplicates.py`.
+
+---
+
+## Synthetic Contracts Suite (240 Contracts)
+
+The repository provides an automated generator creating 30 comprehensive, realistic synthetic commercial contracts for each of 8 major contract sections/types:
+
+- **MSA** (Master Services Agreements) — 30 contracts
+- **NDA** (Mutual Non-Disclosure Agreements) — 30 contracts
+- **Employment** (Executive & Staff Employment Contracts) — 30 contracts
+- **Vendor** (Procurement & Supply Chain Agreements) — 30 contracts
+- **Lease** (Commercial Office & Facility Leases) — 30 contracts
+- **Service** (SaaS & Managed Cloud Agreements) — 30 contracts
+- **SPA** (Share Purchase & M&A Agreements) — 30 contracts
+- **Consulting** (Strategic Advisory Agreements) — 30 contracts
+
+Generate or rebuild the synthetic corpus anytime:
+```bash
+uv run python scripts/generate_fake_contracts.py
+```
+Contracts are structured under `data/fake_contracts/<category>/` with an index at `data/fake_contracts/contracts_index.json`.
+
+---
+
+## Frontends
+
+### 1. Streamlit Dashboard (Python-Native)
+Run the full multi-page dashboard:
+```bash
+uv run streamlit run streamlit_app/Home.py
+```
+Pages included:
+- **Home**: Upload files, run instant demos, or pick directly from the 240 synthetic contracts library.
+- **1. Executive Summary**: Compliance scorecard (Stamp Duty, TDS, GST, DPDP Act 2023, Arbitration Seat).
+- **2. Clause Explorer**: Searchable taxonomy breakdown with confidence and method indicators.
+- **3. Obligation Tracker**: Matrix of rights, obligations, conditions, and prohibitions by party.
+- **4. Knowledge Graph**: Interactive visual network mapping parties, clauses, obligations, and risks.
+- **5. Risk Review**: Heatmaps, statutory pointers, and case law (*BALCO*, *BGS SGS*, Contract Act §27/§124).
+- **6. Synthetic Contracts Gallery**: Interactive catalog to search, inspect, and analyze all 240 synthetic contracts.
+- **7. Redline Comparison**: Side-by-side and unified diff viewer computing risk metric divergence between two contract drafts.
+
+### 2. Next.js 14 App Router Frontend
+For production deployments:
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
 ---
 

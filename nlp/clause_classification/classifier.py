@@ -69,7 +69,8 @@ CLAUSE_RULES: Dict[str, List[str]] = {
         "data protection", "personal data", "personal information",
         "data breach", "privacy", "gdpr", "data security",
         "customer data", "data processor",
-        "data controller",
+        "data controller", "dpdp", "digital personal data protection",
+        "data fiduciary", "data principal",
     ],
     "Intellectual Property": [
         "intellectual property", " ip ", "all rights, title",
@@ -147,15 +148,18 @@ CLAUSE_RULES: Dict[str, List[str]] = {
     ],
     "Stamp Duty": [
         "stamp duty", "franking", "e-stamp", "instrument",
-        "indian stamp act",
+        "indian stamp act", "maharashtra stamp act", "karnataka stamp act",
+        "delhi stamp act", "duly stamped", "stamp paper",
     ],
     "TDS / GST": [
         "tax deducted at source", "tds", "section 194",
-        "goods and services tax", "gstin",
+        "section 194c", "section 194j", "goods and services tax",
+        "gstin", "withholding tax", "gst registration",
     ],
     "Arbitration Seat": [
         "seat of arbitration", "seat shall be", "venue of arbitration",
         "new delhi international arbitration centre",
+        "arbitration and conciliation act", "mcia", "siac",
     ],
 }
 

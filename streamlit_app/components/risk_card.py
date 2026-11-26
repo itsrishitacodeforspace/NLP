@@ -1,4 +1,5 @@
 """Streamlit UI components."""
+
 from __future__ import annotations
 
 import html
@@ -100,7 +101,5 @@ def clause_card(clause: dict) -> None:
             st.markdown("**Risk reasons:** " + ", ".join(reasons))
         ents = clause.get("entities") or []
         if ents:
-            chips = ", ".join(
-                f"`{e['label']}: {e['text']}`" for e in ents[:8]
-            )
+            chips = ", ".join(f"`{e['label']}: {e['text']}`" for e in ents[:8])
             st.caption("Entities: " + chips)

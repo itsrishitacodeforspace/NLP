@@ -1,4 +1,5 @@
 """Streamlit dashboard entrypoint."""
+
 import os
 import sys
 from pathlib import Path
