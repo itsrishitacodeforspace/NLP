@@ -1,0 +1,94 @@
+{
+  "contract_nli": {
+    "benchmark": "contract_nli",
+    "dataset_origin": "local-synthetic",
+    "documents": 2,
+    "pairs_evaluated": 18,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "mean_evidence_iou": 1.0,
+    "evidence_offset_integrity": true,
+    "per_class": {
+      "entailment": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 6
+      },
+      "contradiction": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 15
+      },
+      "not_mentioned": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 15
+      }
+    }
+  },
+  "legalbench": {
+    "benchmark": "legalbench",
+    "dataset_origin": "local-synthetic",
+    "examples_evaluated": 8,
+    "passed": 8,
+    "accuracy": 1.0,
+    "per_task": {
+      "unfair_tos": {
+        "total": 3,
+        "passed": 3,
+        "accuracy": 1.0
+      },
+      "cuad_governing_law": {
+        "total": 1,
+        "passed": 1,
+        "accuracy": 1.0
+      },
+      "cuad_cap_on_liability": {
+        "total": 1,
+        "passed": 1,
+        "accuracy": 1.0
+      },
+      "cuad_anti-assignment": {
+        "total": 1,
+        "passed": 1,
+        "accuracy": 1.0
+      },
+      "contract_nli_survival_of_obligations": {
+        "total": 1,
+        "passed": 1,
+        "accuracy": 1.0
+      },
+      "contract_qa": {
+        "total": 1,
+        "passed": 1,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "opennyai_ner": {
+    "benchmark": "opennyai_indian_legal_ner",
+    "dataset_origin": "local-synthetic",
+    "cases_evaluated": 4,
+    "tp": 13,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "offset_integrity": true,
+    "provision_statute_links": "3/3"
+  },
+  "disclaimer": "Entries marked dataset_origin='local-synthetic' are deterministic internal sanity checks, not external generalization estimates. Supply upstream Stanford ContractNLI JSON and HazyResearch LegalBench TSVs for full external benchmark measurement."
+}

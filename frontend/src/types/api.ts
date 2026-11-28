@@ -50,6 +50,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/contracts/samples": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Synthetic Samples
+         * @description List curated synthetic contracts available for live demo analysis.
+         */
+        get: operations["list_synthetic_samples_api_v1_contracts_samples_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/contracts/samples/{sample_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Synthetic Sample
+         * @description Fetch metadata and full text for an allowlisted synthetic contract.
+         */
+        get: operations["get_synthetic_sample_api_v1_contracts_samples__sample_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/contracts/samples/{sample_id}/analyze": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Analyze Synthetic Sample
+         * @description Enqueue live analysis for a curated synthetic contract sample.
+         */
+        post: operations["analyze_synthetic_sample_api_v1_contracts_samples__sample_id__analyze_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/contracts/upload": {
         parameters: {
             query?: never;
@@ -132,6 +192,26 @@ export interface paths {
         };
         /** Contract Risks */
         get: operations["contract_risks_api_v1_contracts__contract_id__risks_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/contracts/{contract_id}/nda-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Contract Nda Check
+         * @description Return the 17-hypothesis ContractNLI verification checklist for the contract.
+         */
+        get: operations["contract_nda_check_api_v1_contracts__contract_id__nda_check_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -244,6 +324,8 @@ export interface components {
             risks?: components["schemas"]["RiskFlag"][];
             /** Warnings */
             warnings?: string[];
+            /** Nda Nli */
+            nda_nli?: components["schemas"]["NLIHypothesisVerdict"][] | null;
         };
         /** Body_login_api_v1_auth_token_post */
         Body_login_api_v1_auth_token_post: {
@@ -343,6 +425,13 @@ export interface components {
             context?: {
                 [key: string]: unknown;
             } | null;
+        };
+        /** ContractNLICheckResponse */
+        ContractNLICheckResponse: {
+            /** Contract Id */
+            contract_id: string;
+            /** Hypotheses */
+            hypotheses?: components["schemas"]["NLIHypothesisVerdict"][];
         };
         /** ContractSummary */
         ContractSummary: {
@@ -519,6 +608,39 @@ export interface components {
          * @enum {string}
          */
         JobStatus: "queued" | "running" | "succeeded" | "failed";
+        /**
+         * NLIHypothesisVerdict
+         * @description Document-level NLI evaluation of one ContractNLI NDA hypothesis.
+         */
+        NLIHypothesisVerdict: {
+            /** Hypothesis Id */
+            hypothesis_id: string;
+            /** Short Description */
+            short_description: string;
+            /** Hypothesis */
+            hypothesis: string;
+            /** Category */
+            category: string;
+            /** Label */
+            label: string;
+            /**
+             * Confidence
+             * @default 0.75
+             */
+            confidence: number;
+            /** Evidence Spans */
+            evidence_spans?: components["schemas"]["EvidenceSpan"][];
+            /**
+             * Counsel Note
+             * @default
+             */
+            counsel_note: string;
+            /**
+             * Method
+             * @default rule_nli
+             */
+            method: string;
+        };
         /** Obligation */
         Obligation: {
             /** Obligation Id */
@@ -628,6 +750,175 @@ export interface components {
          * @enum {string}
          */
         RiskSeverity: "low" | "medium" | "high" | "critical";
+        /** SampleAnalyzeRequest */
+        SampleAnalyzeRequest: {
+            /** @default Customer */
+            user_role: components["schemas"]["PartySide"];
+            /**
+             * Jurisdiction
+             * @default India
+             */
+            jurisdiction: string;
+        };
+        /** SampleCategorySummary */
+        SampleCategorySummary: {
+            /** Category */
+            category: string;
+            /** Count */
+            count: number;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+        };
+        /** SampleContractDetail */
+        SampleContractDetail: {
+            /** Sample Id */
+            sample_id: string;
+            /** Title */
+            title: string;
+            /** Category */
+            category: string;
+            /** Index */
+            index: number;
+            /**
+             * Party 1
+             * @default
+             */
+            party_1: string;
+            /**
+             * Party 2
+             * @default
+             */
+            party_2: string;
+            /**
+             * Effective Date
+             * @default
+             */
+            effective_date: string;
+            /**
+             * City
+             * @default
+             */
+            city: string;
+            /**
+             * State
+             * @default
+             */
+            state: string;
+            /**
+             * Has Uncapped Liability
+             * @default false
+             */
+            has_uncapped_liability: boolean;
+            /**
+             * Auto Renew
+             * @default false
+             */
+            auto_renew: boolean;
+            /**
+             * Arbitration Seat
+             * @default
+             */
+            arbitration_seat: string;
+            /**
+             * Arbitration Venue
+             * @default
+             */
+            arbitration_venue: string;
+            /**
+             * Governing Law
+             * @default
+             */
+            governing_law: string;
+            /**
+             * Clause Count
+             * @default 0
+             */
+            clause_count: number;
+            /** File Name */
+            file_name: string;
+            /** Content */
+            content: string;
+        };
+        /** SampleContractListResponse */
+        SampleContractListResponse: {
+            /** Total */
+            total: number;
+            /** Categories */
+            categories?: components["schemas"]["SampleCategorySummary"][];
+            /** Samples */
+            samples?: components["schemas"]["SampleContractSummary"][];
+        };
+        /** SampleContractSummary */
+        SampleContractSummary: {
+            /** Sample Id */
+            sample_id: string;
+            /** Title */
+            title: string;
+            /** Category */
+            category: string;
+            /** Index */
+            index: number;
+            /**
+             * Party 1
+             * @default
+             */
+            party_1: string;
+            /**
+             * Party 2
+             * @default
+             */
+            party_2: string;
+            /**
+             * Effective Date
+             * @default
+             */
+            effective_date: string;
+            /**
+             * City
+             * @default
+             */
+            city: string;
+            /**
+             * State
+             * @default
+             */
+            state: string;
+            /**
+             * Has Uncapped Liability
+             * @default false
+             */
+            has_uncapped_liability: boolean;
+            /**
+             * Auto Renew
+             * @default false
+             */
+            auto_renew: boolean;
+            /**
+             * Arbitration Seat
+             * @default
+             */
+            arbitration_seat: string;
+            /**
+             * Arbitration Venue
+             * @default
+             */
+            arbitration_venue: string;
+            /**
+             * Governing Law
+             * @default
+             */
+            governing_law: string;
+            /**
+             * Clause Count
+             * @default 0
+             */
+            clause_count: number;
+            /** File Name */
+            file_name: string;
+        };
         /** TokenResponse */
         TokenResponse: {
             /** Access Token */
@@ -727,6 +1018,106 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UserInfo"];
+                };
+            };
+        };
+    };
+    list_synthetic_samples_api_v1_contracts_samples_get: {
+        parameters: {
+            query?: {
+                category?: string | null;
+                search?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SampleContractListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_synthetic_sample_api_v1_contracts_samples__sample_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sample_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SampleContractDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    analyze_synthetic_sample_api_v1_contracts_samples__sample_id__analyze_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sample_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["SampleAnalyzeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JobInfo"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -875,6 +1266,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    contract_nda_check_api_v1_contracts__contract_id__nda_check_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contract_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContractNLICheckResponse"];
                 };
             };
             /** @description Validation Error */

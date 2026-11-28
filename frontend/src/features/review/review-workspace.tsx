@@ -162,7 +162,7 @@ export function ReviewWorkspace({ data }: { contractId: string; data: ReviewData
             registerClauseEl={registerClauseEl}
           />
         </div>
-        <div className="w-full shrink-0 lg:w-[400px]">
+        <div className="w-full shrink-0 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:w-[400px] lg:self-start">
           <FindingDetail risk={selectedRisk} onGoToClause={scrollToClause} hasRisks={risks.length > 0} />
         </div>
       </div>

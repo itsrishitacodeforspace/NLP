@@ -50,14 +50,13 @@ class Settings(BaseSettings):
     api_port: int = Field(default=8000)
     api_base_url: str = Field(default="http://localhost:8000")
 
-    # Streamlit
-    streamlit_port: int = Field(default=8501)
-
-    # Models
+    # Models (Indian domain backbones: law-ai/InLegalBERT + OpenNyAI en_legal_ner_trf)
     model_cache_dir: str = Field(default=str(PROJECT_ROOT / "models"))
     hf_home: str = Field(default=str(PROJECT_ROOT / "models" / "hf"))
-    clause_model: str = Field(default="microsoft/deberta-v3-base")
-    ner_model: str = Field(default="microsoft/deberta-v3-base")
+    clause_model: str = Field(default="law-ai/InLegalBERT")
+    inlegalbert_checkpoint_dir: str = Field(default=str(PROJECT_ROOT / "models" / "inlegalbert_clause"))
+    ner_model: str = Field(default="law-ai/InLegalBERT")
+    opennyai_ner_model: str = Field(default="en_legal_ner_trf")
     spacy_model: str = Field(default="en_core_web_sm")
 
     # Uploads
@@ -73,7 +72,12 @@ class Settings(BaseSettings):
 
     # CORS
     cors_origins: List[str] = Field(
-        default_factory=lambda: ["http://localhost:8501", "http://127.0.0.1:8501"]
+        default_factory=lambda: [
+            "http://localhost:3000",
+            "http://127.0.0.1:3000",
+            "http://localhost:8000",
+            "http://127.0.0.1:8000",
+        ]
     )
 
     # Internal toggles
@@ -93,6 +97,9 @@ class Settings(BaseSettings):
 
     # NLP toggles (used in MVP to gracefully fall back when models missing)
     use_rule_based_classifier: bool = Field(default=True)
+    enable_ml_encoder: bool = Field(default=False)
+    enable_opennyai_ner: bool = Field(default=False)
+    enable_contract_nli: bool = Field(default=True)
 
     def ensure_dirs(self) -> None:
         """Create required directories on disk if missing."""

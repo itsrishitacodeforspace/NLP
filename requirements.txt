@@ -29,11 +29,7 @@ SQLAlchemy==2.0.27
 psycopg2-binary==2.9.9
 alembic==1.13.1
 
-# Frontend / dashboards
-streamlit==1.31.1
-streamlit-agraph==0.0.45
-pyvis==0.3.2
-plotly==5.18.0
+# Data & analytics
 pandas==2.2.0
 numpy==1.26.4
 scikit-learn==1.9.0

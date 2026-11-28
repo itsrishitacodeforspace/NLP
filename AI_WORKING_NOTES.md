@@ -33,7 +33,7 @@ legal context (also usable for global cross-border deals). Upload a contract
    Risk → Party) and PostgreSQL (contract/job metadata, including `owner`).
 8. Optionally enforces JWT bearer auth + RBAC (`viewer < analyst < admin`) and
    row-level security (owner-scoped reads; 404, not 403, for others).
-9. Serves results via FastAPI (`app/`) and a Streamlit dashboard (`streamlit_app/`).
+9. Serves results via FastAPI (`app/`) and the Next.js 14 "Redline" web frontend (`frontend/`).
 
 **Hard architectural rule:** graceful degradation. Neo4j / Postgres /
 torch+transformers / OCR being unavailable must all no-op or fall back, never
@@ -43,7 +43,7 @@ raise. The full demo runs with zero infra beyond Python.
 
 - Python 3.10–3.12, managed with **uv** (`pyproject.toml` + `uv.lock` + `uv.toml`
   with `link-mode = "copy"`). This is **not** an npm/Node project.
-- FastAPI + Uvicorn backend; Streamlit + streamlit-agraph frontend.
+- FastAPI + Uvicorn backend; Next.js 14 ("Redline") App Router frontend.
 - Neo4j (graph), PostgreSQL (metadata via SQLAlchemy + Alembic), Redis (reserved
   for future Celery workers).
 - Heavy ML (torch/transformers/DeBERTa) lives in the optional `[ml]` extra.
@@ -212,8 +212,8 @@ uv sync --extra dev                 # install (rebuild venv: rm -rf .venv first 
 uv run pytest -q                    # full test suite (262 tests)
 uv run ruff check .                 # lint (3 known B008 warnings)
 uv run python scripts/run_demo.py   # CLI demo, no infra needed
-uv run uvicorn app.main:app --reload          # API  -> :8000/docs
-uv run streamlit run streamlit_app/Home.py    # UI   -> :8501
+uv run --no-project python -m uvicorn app.main:app --reload  # API -> :8000/docs
+npm --prefix frontend run dev                                   # UI  -> :3000
 uv run python scripts/verify_provenance.py    # fail-closed provenance check
 uv run python scripts/run_evaluation.py       # synthetic evaluation
 uv run python scripts/check_evaluation_regression.py   # regression check

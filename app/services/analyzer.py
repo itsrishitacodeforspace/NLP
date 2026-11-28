@@ -5,12 +5,14 @@ import re
 from pathlib import Path
 from typing import List, Optional
 
+from app.core.config import get_settings
 from app.core.logging import get_logger
 from app.models.schemas import (
     AnalysisResult,
     Clause,
     ContractSummary,
     ContractType,
+    NLIHypothesisVerdict,
     Obligation,
     PartySide,
     RiskFlag,
@@ -231,7 +233,19 @@ def _analyse(
         flags, key=lambda f: severity_to_score(f.severity), reverse=True,
     )[:5]
 
-    # 7. Surface runtime provenance verdicts (data-lineage only, not accuracy).
+    # 7. Document-level ContractNLI verification for NDA / confidentiality contracts
+    nda_verdicts: Optional[List[NLIHypothesisVerdict]] = None
+    try:
+        if get_settings().enable_contract_nli:
+            from nlp.nli.contract_nli import evaluate_contract_nli, looks_like_nda
+
+            if looks_like_nda(summary_draft.title, clauses, contract_type=contract_type.value):
+                raw_verdicts = evaluate_contract_nli(clauses)
+                nda_verdicts = [NLIHypothesisVerdict(**v) for v in raw_verdicts]
+    except Exception:  # pragma: no cover - NLI must never break core analysis
+        nda_verdicts = None
+
+    # 8. Surface runtime provenance verdicts (data-lineage only, not accuracy).
     analysis_warnings = list(warnings)
     if not summary_draft.parties:
         analysis_warnings.append("No parties detected — review the preamble manually")
@@ -248,6 +262,7 @@ def _analyse(
         obligations=all_obligations,
         risks=flags,
         warnings=analysis_warnings,
+        nda_nli=nda_verdicts,
     )
 
 

@@ -225,12 +225,27 @@ class ContractSummary(BaseModel):
     analyzed_at: datetime = Field(default_factory=utcnow)
 
 
+class NLIHypothesisVerdict(BaseModel):
+    """Document-level NLI evaluation of one ContractNLI NDA hypothesis."""
+
+    hypothesis_id: str
+    short_description: str
+    hypothesis: str
+    category: str
+    label: str  # "entailment" | "contradiction" | "not_mentioned"
+    confidence: float = 0.75
+    evidence_spans: List[EvidenceSpan] = Field(default_factory=list)
+    counsel_note: str = ""
+    method: str = "rule_nli"
+
+
 class AnalysisResult(BaseModel):
     contract: ContractSummary
     clauses: List[Clause] = Field(default_factory=list)
     obligations: List[Obligation] = Field(default_factory=list)
     risks: List[RiskFlag] = Field(default_factory=list)
     warnings: List[str] = Field(default_factory=list)
+    nda_nli: Optional[List[NLIHypothesisVerdict]] = None
 
 
 class JobInfo(BaseModel):
@@ -292,3 +307,48 @@ class GraphSnapshot(BaseModel):
     contract_id: str
     nodes: List[GraphNode]
     edges: List[GraphEdge]
+
+
+class ContractNLICheckResponse(BaseModel):
+    contract_id: str
+    hypotheses: List[NLIHypothesisVerdict] = Field(default_factory=list)
+
+
+class SampleCategorySummary(BaseModel):
+    category: str
+    count: int
+    description: str = ""
+
+
+class SampleContractSummary(BaseModel):
+    sample_id: str
+    title: str
+    category: str
+    index: int
+    party_1: str = ""
+    party_2: str = ""
+    effective_date: str = ""
+    city: str = ""
+    state: str = ""
+    has_uncapped_liability: bool = False
+    auto_renew: bool = False
+    arbitration_seat: str = ""
+    arbitration_venue: str = ""
+    governing_law: str = ""
+    clause_count: int = 0
+    file_name: str
+
+
+class SampleContractDetail(SampleContractSummary):
+    content: str
+
+
+class SampleContractListResponse(BaseModel):
+    total: int
+    categories: List[SampleCategorySummary] = Field(default_factory=list)
+    samples: List[SampleContractSummary] = Field(default_factory=list)
+
+
+class SampleAnalyzeRequest(BaseModel):
+    user_role: PartySide = PartySide.CUSTOMER
+    jurisdiction: str = "India"

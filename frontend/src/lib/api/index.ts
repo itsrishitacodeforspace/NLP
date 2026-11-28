@@ -10,6 +10,10 @@ import type {
   GraphSnapshot,
   ContractType,
   PartySide,
+  ContractNLICheckResponse,
+  SampleContractListResponse,
+  SampleContractDetail,
+  SampleAnalyzeRequest,
 } from '@/types';
 
 export interface UploadParams {
@@ -41,6 +45,42 @@ export const contractsApi = {
 
   risks: (contractId: string, signal?: AbortSignal): Promise<{ risks: RiskFlag[] }> =>
     apiRequest<{ risks: RiskFlag[] }>(`contracts/${contractId}/risks`, { signal }),
+
+  ndaCheck: (contractId: string, signal?: AbortSignal): Promise<ContractNLICheckResponse> =>
+    apiRequest<ContractNLICheckResponse>(`contracts/${contractId}/nda-check`, { signal }),
+};
+
+export interface SampleListParams {
+  category?: string;
+  search?: string;
+  limit?: number;
+  offset?: number;
+}
+
+export const samplesApi = {
+  list: (params: SampleListParams = {}, signal?: AbortSignal): Promise<SampleContractListResponse> => {
+    const sp = new URLSearchParams();
+    if (params.category && params.category !== 'All') sp.set('category', params.category);
+    if (params.search?.trim()) sp.set('search', params.search.trim());
+    if (params.limit !== undefined) sp.set('limit', String(params.limit));
+    if (params.offset !== undefined) sp.set('offset', String(params.offset));
+    const qs = sp.toString();
+    return apiRequest<SampleContractListResponse>(`contracts/samples${qs ? `?${qs}` : ''}`, { signal });
+  },
+
+  detail: (sampleId: string, signal?: AbortSignal): Promise<SampleContractDetail> =>
+    apiRequest<SampleContractDetail>(`contracts/samples/${sampleId}`, { signal }),
+
+  analyze: (
+    sampleId: string,
+    payload: Partial<SampleAnalyzeRequest> = {},
+    signal?: AbortSignal
+  ): Promise<JobInfo> =>
+    apiRequest<JobInfo>(`contracts/samples/${sampleId}/analyze`, {
+      method: 'POST',
+      body: { user_role: payload.user_role ?? 'Customer', jurisdiction: payload.jurisdiction ?? 'India' },
+      signal,
+    }),
 };
 
 export const jobsApi = {

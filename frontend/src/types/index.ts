@@ -15,6 +15,14 @@ export type TokenResponse = components['schemas']['TokenResponse'];
 export type UserInfo = components['schemas']['UserInfo'];
 export type CaseLawReference = components['schemas']['CaseLawReference'];
 export type EvidenceSpan = components['schemas']['EvidenceSpan'];
+export type Entity = components['schemas']['Entity'];
+export type NLIHypothesisVerdict = components['schemas']['NLIHypothesisVerdict'];
+export type ContractNLICheckResponse = components['schemas']['ContractNLICheckResponse'];
+export type SampleCategorySummary = components['schemas']['SampleCategorySummary'];
+export type SampleContractSummary = components['schemas']['SampleContractSummary'];
+export type SampleContractDetail = components['schemas']['SampleContractDetail'];
+export type SampleContractListResponse = components['schemas']['SampleContractListResponse'];
+export type SampleAnalyzeRequest = components['schemas']['SampleAnalyzeRequest'];
 
 export type GraphNode = { id: string; label: string; properties: Record<string, unknown> };
 export type GraphEdge = { source: string; target: string; type: string; properties?: Record<string, unknown> };

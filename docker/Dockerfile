@@ -21,7 +21,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # context/, datasets/, evaluation/, taxonomy.py, provenance.py) that mirror
 # nlp/*. They are dead code for the Python process — every import goes through
 # nlp.* / app.* — but they are load-bearing HERE, because pyproject.toml only
-# packages ["app", "nlp", "streamlit_app"], so `pip install .` would not ship
+# packages ["app", "nlp"], so `pip install .` would not ship
 # them. `COPY . .` ships them into the image and PYTHONPATH=/app makes them
 # importable at the top level. They are SUPERSEDED by nlp/*: never edit a
 # root copy directly, edit nlp/ and re-sync (cp). Do not delete them without
@@ -29,6 +29,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY . .
 RUN pip install --upgrade pip && pip install .
 
-EXPOSE 8000 8501
+EXPOSE 8000
 
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

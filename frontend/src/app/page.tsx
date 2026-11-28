@@ -14,11 +14,14 @@ import type { JobInfo } from '@/types';
 
 /* Real checks the rule engine runs — surfaced honestly, not invented stats. */
 const CHECKS = [
-  ['Stamp duty', 'Indian Stamp Act 1899 · ss. 33, 35'],
-  ['Arbitration seat', 'BALCO · BGS SGS Soma (seat ≠ venue)'],
-  ['Indemnity gap', 'Contract Act §124–125'],
-  ['TDS / GST signals', 'withholding & supply compliance'],
-  ['Hidden obligations', 'deadlines, notice periods, auto-renewal'],
+  ['Stamp duty', 'Indian Stamp Act 1899 · ss. 33, 35 (impounding)'],
+  ['Arbitration seat', 'BALCO · BGS SGS Soma (seat ≠ venue trap)'],
+  ['Indemnity gap', 'Indian Contract Act §124–125 (unilateral defense)'],
+  ['Restraint of trade', 'Indian Contract Act §27 (void non-competes)'],
+  ['Data protection', 'Digital Personal Data Protection Act 2023 (DPDP)'],
+  ['TDS / GST signals', 'Section 194C/J withholding & GSTIN validation'],
+  ['ContractNLI', '17 NDA confidentiality hypotheses with evidence spans'],
+  ['OpenNyAI NER', 'Indian statutes, provisions, courts, and precedents'],
 ] as const;
 
 const HOW_IT_WORKS = [
@@ -139,9 +142,13 @@ export default function HomePage() {
           ))}
         </ol>
         <p className="text-xs text-muted-foreground">
-          There is no separate demo endpoint — the upload form analyses any real contract you provide.{' '}
+          There is no separate fake stub — uploads and samples run through the full FastAPI + NLP pipeline.{' '}
           <Link href="/upload" className="underline underline-offset-4 hover:text-primary">
             Go to upload
+          </Link>
+          {' · '}
+          <Link href="/corpus" className="underline underline-offset-4 hover:text-primary">
+            Explore 240 synthetic contracts
           </Link>
         </p>
       </section>

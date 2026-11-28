@@ -1,7 +1,7 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import { contractsApi, jobsApi, graphApi } from '@/lib/api';
+import { contractsApi, jobsApi, graphApi, samplesApi, type SampleListParams } from '@/lib/api';
 
 export function useContractSummary(contractId: string | null | undefined) {
   return useQuery({
@@ -47,12 +47,31 @@ export function useGraph(contractId: string | null | undefined) {
   });
 }
 
-/** Recent contracts (jobs with results). Used by the landing page. */
+/** ContractNLI 17-hypothesis verification results for a contract. */
+export function useNdaCheck(contractId: string | null | undefined) {
+  return useQuery({
+    queryKey: ['contract', contractId, 'nda-check'],
+    queryFn: ({ signal }) => contractsApi.ndaCheck(contractId as string, signal),
+    enabled: !!contractId,
+  });
+}
+
+/** Curated 240-contract synthetic corpus index. */
+export function useSamples(params: SampleListParams = {}) {
+  return useQuery({
+    queryKey: ['synthetic-samples', params],
+    queryFn: ({ signal }) => samplesApi.list(params, signal),
+    staleTime: 60_000,
+  });
+}
+
+/** Recent contracts (jobs with results). Always fresh on mount so uploads appear right away. */
 export function useRecentContracts() {
   return useQuery({
     queryKey: ['recent-contracts'],
     queryFn: ({ signal }) => jobsApi.list(signal),
-    staleTime: 15_000,
+    staleTime: 0,
+    refetchOnMount: 'always',
     retry: 1,
   });
 }

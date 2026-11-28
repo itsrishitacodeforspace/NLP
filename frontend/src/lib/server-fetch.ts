@@ -9,7 +9,7 @@ import type { ContractSummary, Clause, Obligation, RiskFlag, GraphSnapshot } fro
  * public reads. When auth is enabled, pages fall back to client-side hooks.
  */
 
-const BASE = (process.env.BACKEND_URL || 'http://127.0.0.1:8010').replace(/\/$/, '');
+const BASE = (process.env.BACKEND_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
 
 async function get<T>(path: string, revalidate = 60): Promise<T> {
   const res = await fetch(`${BASE}/api/v1/${path}`, {

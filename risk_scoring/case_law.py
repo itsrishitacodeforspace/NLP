@@ -245,6 +245,28 @@ CASE_LAW: Dict[str, List[dict]] = {
             ),
         ),
     ],
+    "RISK_UNFAIR_MOD_001": [
+        _entry(
+            "Indian Contract Act, 1872, s. 10 & Consumer Protection Act, 2019, s. 2(46)",
+            (
+                "A binding contract requires mutual consent (consensus ad idem). "
+                "Unilateral modification clauses allowing one party to alter terms at "
+                "any time without prior written notice or termination opt-out risk challenge "
+                "as lacking bilateral assent or constituting an unfair contract term "
+                "(Plain-law note — verify enforceability for B2B vs B2C agreements)."
+            ),
+        ),
+    ],
+    "RISK_NDA_001": [
+        _entry(
+            "Indian Contract Act, 1872, s. 27 & Equitable Confidentiality Principles",
+            (
+                "Confidentiality obligations over information that enters the public domain "
+                "without breach, was independently developed, or is already known cannot be "
+                "enforced as proprietary trade secrets and create over-broad compliance exposure."
+            ),
+        ),
+    ],
 }
 
 

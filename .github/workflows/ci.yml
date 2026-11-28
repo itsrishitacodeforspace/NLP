@@ -32,8 +32,42 @@ jobs:
       - name: Lint with Ruff
         run: uv run ruff check .
 
+      - name: Build Training Corpus
+        run: uv run python scripts/build_training_data.py
+
       - name: Verify Dataset Provenance
         run: uv run python scripts/verify_provenance.py
 
       - name: Run Pytest Suite
-        run: uv run pytest tests/test_parser.py tests/test_indian_contracts.py tests/test_risk_rules.py tests/test_pipeline_hardening.py -q
+        run: uv run pytest tests/test_parser.py tests/test_indian_contracts.py tests/test_risk_rules.py tests/test_pipeline_hardening.py tests/test_legal_nlp_benchmarks.py tests/test_samples_api.py -q
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit Tests
+        run: npm test
+
+      - name: Production Build
+        run: npm run build

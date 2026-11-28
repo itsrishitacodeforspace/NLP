@@ -23,9 +23,9 @@ Key files:
 - `app/api/routes_auth.py` — login + `/me`
 - `app/api/routes_jobs.py`, `routes_graph.py` — job status, graph fetch
 
-### 2. UI Layer (`layer:ui`) — 9 files
-Streamlit multi-page dashboard: summary, clause explorer, obligations, graph, risk review.
-Key files: `streamlit_app/Home.py`, `api_client.py`, `components/risk_card.py`, `pages/1_Summary.py` … `5_Risk_Review.py`, `4_Graph.py`
+### 2. UI Layer (`layer:ui`) — Next.js 14 App Router (`frontend/`)
+Editorial ("Redline") web workspace: home upload + corpus gallery, split-pane review, risk analytics, obligation tracker, ContractNLI audit, knowledge graph, and redline comparison.
+Key files: `frontend/src/app/page.tsx`, `frontend/src/app/corpus/page.tsx`, `frontend/src/features/review/review-workspace.tsx`, `frontend/src/components/review/clause-document.tsx`
 
 ### 3. Service Layer (`layer:service`) — 5 files
 Backend services for job orchestration, parsing, segmentation, and analysis pipelines.
@@ -82,7 +82,7 @@ Charter, README, plans, reports, session memory.
 8. **Risk Scoring** — `nlp/risk_scoring/scorer.py`, `rules.py`, `risk_model.py`
 9. **Context Resolution and Taxonomy** — `nlp/context/resolver.py`, `nlp/taxonomy.py`
 10. **Data and Graph Persistence** — `app/db/postgres.py`, `queries.py`, `neo4j.py`
-11. **Streamlit Dashboard** — `streamlit_app/Home.py`, `api_client.py`, `components/risk_card.py`
+11. **Next.js Redline Dashboard** — `frontend/src/app/`, `frontend/src/components/`, `frontend/src/features/`
 12. **Containerization and Deployment** — `service:docker/Dockerfile`, `service:docker/docker-compose.yml`
 13. **Dataset Provenance and Training** — `nlp/datasets/cuad.py`, `nlp/provenance.py`, `scripts/build_training_data.py`
 
@@ -91,7 +91,7 @@ Charter, README, plans, reports, session memory.
 | Layer | Key files |
 | --- | --- |
 | API | `app/main.py`, `app/api/routes_contracts.py`, `deps.py`, `routes_auth.py`, `routes_jobs.py`, `routes_graph.py` |
-| UI | `streamlit_app/Home.py`, `api_client.py`, `components/risk_card.py`, `pages/*.py` |
+| UI | `frontend/src/app/`, `frontend/src/features/`, `frontend/src/components/` |
 | Service | `app/services/analyzer.py`, `parser.py`, `segmenter.py`, `jobs.py` |
 | NLP | `nlp/clause_classification/*`, `nlp/ner/ner.py`, `nlp/obligation_extraction/extractor.py`, `nlp/risk_scoring/*`, `nlp/context/resolver.py`, `nlp/taxonomy.py`, `nlp/provenance.py` |
 | Data | `app/db/{postgres,queries,neo4j}.py`, `app/models/schemas.py` |
@@ -106,7 +106,7 @@ Approach these carefully (marked `complex`):
 
 - `nlp/clause_classification/classifier.py` — rule-based keyword matcher + CUAD keyword bank + TF-IDF ML fallback
 - `nlp/risk_scoring/risk_model.py` — weakly-supervised ML risk classifier (TF-IDF + LogisticRegression)
-- `streamlit_app/pages/4_Graph.py` — interactive contract knowledge graph explorer
+- `frontend/src/app/graph/page.tsx` — interactive contract knowledge graph explorer (@xyflow/react)
 - `tests/test_no_leakage.py` — provenance/no-leakage tests for training corpus and manifests
 - `data/datasets/maud/data/raw/{abridged,counterfactual,main}.csv` — large MAUD annotation matrices
 
@@ -115,8 +115,8 @@ Approach these carefully (marked `complex`):
 ```bash
 uv sync --extra dev
 docker compose -f docker/docker-compose.yml up -d neo4j postgres redis
-uv run uvicorn app.main:app --reload          # API -> :8000/docs
-uv run streamlit run streamlit_app/Home.py    # UI  -> :8501
+uv run --no-project python -m uvicorn app.main:app --reload  # API -> :8000/docs
+npm --prefix frontend run dev                                   # UI  -> :3000
 uv run python scripts/run_demo.py            # CLI demo, no infra
 uv run pytest -q                             # tests
 ```

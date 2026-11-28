@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { FileSearch, GitBranch, RefreshCw } from 'lucide-react';
 
+import { PageTitle, SectionHeading } from '@/components/editorial';
 import { Disclaimer } from '@/components/layout/disclaimer';
 import { GraphCanvas } from '@/components/graph/graph-canvas';
 import { Button } from '@/components/ui/button';
@@ -35,9 +36,18 @@ export default function GraphExplorerPage() {
   const [selected, setSelected] = React.useState<string>('');
   const [manual, setManual] = React.useState('');
 
-  // Default to the first available contract once the list loads.
+  // Pre-select contract from ?contract= query param or fall back to newest analyzed contract.
   React.useEffect(() => {
-    if (!selected && contracts.length > 0) setSelected(contracts[0].id);
+    if (selected) return;
+    const requested =
+      typeof window !== 'undefined'
+        ? new URLSearchParams(window.location.search).get('contract')
+        : null;
+    if (requested) {
+      setSelected(requested);
+    } else if (contracts.length > 0) {
+      setSelected(contracts[0].id);
+    }
   }, [contracts, selected]);
 
   const graph = useGraph(selected || null);
@@ -52,26 +62,27 @@ export default function GraphExplorerPage() {
 
   return (
     <div className="space-y-6">
-      <header className="space-y-1">
-        <h1 className="flex items-center gap-2 font-display text-2xl font-semibold tracking-tight">
-          <GitBranch className="h-5 w-5 text-muted-foreground" aria-hidden /> Graph Explorer
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          Contract → clause → obligation / risk relationships as returned by the backend. Only backend-produced
-          edges are shown; nothing is inferred.
-        </p>
-      </header>
+      <PageTitle
+        kicker="Topology"
+        title="Knowledge Graph"
+        meta="Contract → clause → obligation / risk relationships as returned by the backend. Only backend-produced edges are shown; nothing is inferred."
+      >
+        <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+          {contracts.length} analysed
+        </span>
+      </PageTitle>
 
-      <Card>
-        <CardContent className="pt-5">
+      <section className="space-y-4">
+        <SectionHeading index="01" title="Select Agreement" />
+        <div className="border border-border bg-card p-5">
           <div className="flex flex-wrap items-end gap-3">
-            <label className="flex min-w-[260px] flex-1 flex-col gap-1.5 sm:max-w-md">
+            <label className="flex min-w-0 flex-1 flex-col gap-1.5 sm:max-w-md">
               <span className="text-xs font-medium text-muted-foreground">Contract</span>
               <select
                 value={selected}
                 onChange={(e) => setSelected(e.target.value)}
                 disabled={loadingContracts}
-                className="h-9 rounded-md border border-input bg-background px-3 py-1 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                className="h-9 w-full truncate border border-input bg-background px-3 py-1 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
               >
                 {loadingContracts ? (
                   <option value="">Loading…</option>
@@ -80,7 +91,7 @@ export default function GraphExplorerPage() {
                 ) : (
                   contracts.map((c) => (
                     <option key={c.id} value={c.id}>
-                      {c.title} — {c.id}
+                      {c.title.length > 52 ? `${c.title.slice(0, 49)}…` : c.title} ({c.id.slice(-8)})
                     </option>
                   ))
                 )}
@@ -107,10 +118,8 @@ export default function GraphExplorerPage() {
               </Button>
             </form>
           </div>
-        </CardContent>
-      </Card>
-
-      <Separator />
+        </div>
+      </section>
 
       <main>
         {graph.isLoading ? (

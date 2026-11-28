@@ -3,7 +3,7 @@
 C10 of DEEP_AUDIT_20261103.md: the repository root carries byte-level copies
 of several ``nlp/`` modules (added in 93cedd9) because the Docker build's
 ``COPY . .`` + ``pip install .`` only ships the packages listed in
-``pyproject.toml`` (``app``/``nlp``/``streamlit_app``). They are **dead code
+``pyproject.toml`` (``app``/``nlp``). They are **dead code
 for the Python process** (everything imports ``nlp.*``) but load-bearing for
 the container image, so they are intentionally not deleted yet.
 
