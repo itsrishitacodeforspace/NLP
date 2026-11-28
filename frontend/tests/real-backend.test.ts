@@ -16,7 +16,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
-const BACKEND = process.env.BACKEND_URL || 'http://127.0.0.1:8010';
+const BACKEND = process.env.BACKEND_URL || 'http://127.0.0.1:8000';
 const BASE = BACKEND.replace(/\/$/, '');
 const OPT_IN = process.env.RUN_REAL_BACKEND === '1' || process.env.RUN_REAL_BACKEND === 'true';
 const RUN_JOBS = process.env.RUN_REAL_BACKEND_JOBS === '1' || process.env.RUN_REAL_BACKEND_JOBS === 'true';

@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { AlertTriangle, GitCompareArrows, Info } from 'lucide-react';
 
+import { PageTitle, SectionHeading } from '@/components/editorial';
 import { Disclaimer } from '@/components/layout/disclaimer';
 import {
   ClauseDiffCard,
@@ -70,13 +71,13 @@ function ContractPicker({
   const [manual, setManual] = React.useState('');
   const isManual = value && !contracts.some((c) => c.id === value);
   return (
-    <label className="flex min-w-[240px] flex-1 flex-col gap-1.5 sm:max-w-sm">
+    <label className="flex min-w-0 flex-1 flex-col gap-1.5 sm:max-w-sm">
       <span className="text-xs font-medium text-muted-foreground">{label}</span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
         disabled={loading}
-        className="h-9 rounded-md border border-input bg-background px-3 py-1 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+        className="h-9 w-full truncate border border-input bg-background px-3 py-1 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
       >
         {loading ? (
           <option value="">Loading…</option>
@@ -85,7 +86,7 @@ function ContractPicker({
             <option value="">— select —</option>
             {contracts.map((c) => (
               <option key={c.id} value={c.id} disabled={c.id === excludeId}>
-                {c.title} — {c.id}
+                {c.title.length > 48 ? `${c.title.slice(0, 45)}…` : c.title} ({c.id.slice(-8)})
               </option>
             ))}
             {isManual ? <option value={value}>{value} (manual)</option> : null}
@@ -197,21 +198,19 @@ export default function ComparePage() {
 
   return (
     <div className="space-y-6">
-      <header className="space-y-2">
-        <h1 className="flex items-center gap-2 font-display text-2xl font-semibold tracking-tight">
-          <GitCompareArrows className="h-5 w-5 text-muted-foreground" aria-hidden /> Contract Comparison
-        </h1>
-        <div className="flex items-start gap-2 rounded-md border border-primary/20 bg-primary/5 px-3 py-2 text-xs text-foreground">
-          <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
-          <span>
-            The backend has <strong>no comparison endpoint</strong>. Comparison is computed entirely in the
-            browser from both contracts&apos; stored analysis (summary, clauses, obligations, risks).
-          </span>
-        </div>
-      </header>
+      <PageTitle
+        kicker="Audit"
+        title="Contract Comparison"
+        meta="Side-by-side redline diffing for clauses, statutory risks, and obligations across two agreements."
+      >
+        <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+          {contracts.length} analysed
+        </span>
+      </PageTitle>
 
-      <Card>
-        <CardContent className="pt-5">
+      <section className="space-y-4">
+        <SectionHeading index="01" title="Select Agreements" />
+        <div className="border border-border bg-card p-5">
           <div className="flex flex-wrap items-start gap-4">
             <ContractPicker label="Contract A" value={a} onChange={setA} contracts={contracts} loading={loadingContracts} excludeId={b} />
             <ContractPicker label="Contract B" value={b} onChange={setB} contracts={contracts} loading={loadingContracts} excludeId={a} />
@@ -219,10 +218,8 @@ export default function ComparePage() {
           {a && b && a === b ? (
             <p className="mt-3 text-xs text-destructive">Pick two different contracts to compare.</p>
           ) : null}
-        </CardContent>
-      </Card>
-
-      <Separator />
+        </div>
+      </section>
 
       {!distinct ? (
         <EmptyState

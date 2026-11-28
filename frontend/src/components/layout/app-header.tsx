@@ -8,6 +8,7 @@ import { AuthStatus } from './auth-status';
 const NAV = [
   { href: '/contracts', label: 'Contracts' },
   { href: '/obligations', label: 'Obligations' },
+  { href: '/corpus', label: 'Corpus' },
   { href: '/graph', label: 'Graph' },
   { href: '/compare', label: 'Compare' },
 ] as const;

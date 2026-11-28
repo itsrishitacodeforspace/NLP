@@ -4,11 +4,28 @@ import * as React from 'react';
 import { Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { SeverityBadge } from '@/components/risks/badges';
+import { pluralize } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { SEVERITY_META, severityRank, toSeverity, type Severity } from '@/lib/severity';
 import { useDebouncedValue } from '@/features/review/debounce';
-import type { Clause, ContractSummary, EvidenceSpan, RiskFlag } from '@/types';
+import type { Clause, ContractSummary, Entity, EvidenceSpan, RiskFlag } from '@/types';
 import { renderClauseWithHighlights } from '@/features/review/highlight';
+
+const LEGAL_NER_LABELS = new Set(['STATUTE', 'PROVISION', 'COURT', 'PRECEDENT']);
+
+function dedupeEntities(entities: Entity[]): Entity[] {
+  const seen = new Set<string>();
+  const out: Entity[] = [];
+  for (const e of entities) {
+    const clean = e.text.trim();
+    if (!/[a-zA-Z0-9]{2,}/.test(clean)) continue;
+    const key = `${e.label}:${clean.toLowerCase()}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ ...e, text: clean });
+  }
+  return out;
+}
 
 interface ClauseDocumentProps {
   summary: ContractSummary;
@@ -102,6 +119,14 @@ export function ClauseDocument({
       }));
   }, [risks]);
 
+  const contractEntities = React.useMemo(() => {
+    const all = dedupeEntities(clauses.flatMap((c) => c.entities ?? []));
+    return all.sort(
+      (a, b) =>
+        Number(LEGAL_NER_LABELS.has(b.label)) - Number(LEGAL_NER_LABELS.has(a.label))
+    );
+  }, [clauses]);
+
   // Move the selection through the flat findings list with the arrow keys.
   const flatRiskIds = React.useMemo(
     () => groupedRisks.flatMap((g) => g.risks.map((r) => r.risk_id)),
@@ -142,9 +167,9 @@ export function ClauseDocument({
           <div className="flex items-center gap-3">
             <span
               className="font-mono text-[11px] tracking-widest text-muted-foreground"
-              aria-label={`${summary.clause_count} clauses`}
+              aria-label={pluralize(summary.clause_count, 'clause')}
             >
-              {summary.clause_count} clauses
+              {pluralize(summary.clause_count, 'clause')}
             </span>
             <SeverityBadge severity={summary.overall_risk_level} />
           </div>
@@ -173,21 +198,71 @@ export function ClauseDocument({
         ) : null}
       </header>
 
-      {/* Toolbar — search + findings index, hairline separated. */}
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <div className="relative flex-1">
-          <Search
-            className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-            aria-hidden
-          />
-          <Input
-            type="search"
-            value={searchInput}
-            onChange={(e) => onSearchInputChange(e.target.value)}
-            placeholder="Search clauses…"
-            aria-label="Search clauses"
-            className="pl-8"
-          />
+      {/* Toolbar — search + entity signals on left, findings index on right. */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+        <div className="min-w-0 flex-1 space-y-2.5">
+          <div className="relative">
+            <Search
+              className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+              aria-hidden
+            />
+            <Input
+              type="search"
+              value={searchInput}
+              onChange={(e) => onSearchInputChange(e.target.value)}
+              placeholder="Search clauses, statutes, or entities…"
+              aria-label="Search clauses"
+              className="pl-8"
+            />
+          </div>
+
+          {contractEntities.length > 0 ? (
+            <div className="border border-border bg-card/60 px-3 py-2.5">
+              <div className="mb-1.5 flex items-center justify-between gap-2">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                  Detected Legal &amp; Statutory Signals ({contractEntities.length})
+                </p>
+                {searchInput ? (
+                  <button
+                    type="button"
+                    onClick={() => onSearchInputChange('')}
+                    className="font-mono text-[10px] text-primary hover:underline"
+                  >
+                    Clear filter
+                  </button>
+                ) : null}
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {contractEntities.slice(0, 12).map((ent) => {
+                  const isLegal = LEGAL_NER_LABELS.has(ent.label);
+                  const active = searchInput.trim().toLowerCase() === ent.text.toLowerCase();
+                  return (
+                    <button
+                      key={`${ent.label}:${ent.text}`}
+                      type="button"
+                      onClick={() => onSearchInputChange(active ? '' : ent.text)}
+                      title={`Filter clauses by ${ent.label}: ${ent.text}`}
+                      className={cn(
+                        'inline-flex items-center gap-1 border px-1.5 py-0.5 font-mono text-[10px] transition-colors',
+                        active
+                          ? 'border-primary bg-primary/10 text-primary'
+                          : isLegal
+                            ? 'border-primary/30 bg-primary/5 text-foreground hover:border-primary'
+                            : 'border-border bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground'
+                      )}
+                    >
+                      <span className="uppercase tracking-[0.06em] text-muted-foreground">
+                        {ent.label}
+                      </span>
+                      <span className="max-w-[20ch] truncate font-medium text-foreground">
+                        {ent.text}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
         </div>
         <div
           role="listbox"
@@ -321,6 +396,27 @@ export function ClauseDocument({
               <p className="mt-2.5 whitespace-pre-line font-mono text-[13px] leading-[1.75] text-foreground/90">
                 {renderClauseWithHighlights(clause.text, spans, onSelectRisk)}
               </p>
+              {dedupeEntities(clause.entities ?? []).length > 0 ? (
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {dedupeEntities(clause.entities ?? []).map((ent) => {
+                    const isLegal = LEGAL_NER_LABELS.has(ent.label);
+                    return (
+                      <span
+                        key={`${ent.label}:${ent.text}`}
+                        className={cn(
+                          'inline-flex items-center gap-1 border px-1.5 py-0.5 font-mono text-[10px]',
+                          isLegal
+                            ? 'border-primary/30 bg-primary/5 text-foreground'
+                            : 'border-border bg-muted/40 text-muted-foreground'
+                        )}
+                      >
+                        <span className="uppercase tracking-[0.06em] opacity-75">{ent.label}</span>
+                        <span className="text-foreground">{ent.text}</span>
+                      </span>
+                    );
+                  })}
+                </div>
+              ) : null}
             </section>
           );
         })}

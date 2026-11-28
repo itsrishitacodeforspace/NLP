@@ -4,15 +4,14 @@
 See @README.md for the full project overview and @plan.md for the architectural
 source of truth and execution checklist.
 
-**Stack:** Python 3.10–3.12, managed with **uv** (`pyproject.toml` + `uv.lock`).
-This is **not** an npm/Node project — there is no `package.json`; ignore any
-legacy reference to one.
+**Stack:** Python 3.10–3.12 backend managed with **uv** (`pyproject.toml` + `uv.lock`)
+paired with the **Next.js 14 ("Redline")** web frontend (`frontend/`, Node >= 18.17).
 
-Components: FastAPI backend (`app/`), Streamlit dashboard (`streamlit_app/`),
+Components: FastAPI backend (`app/`), Next.js 14 frontend (`frontend/`),
 rule-first NLP modules (`nlp/`), helpers (`scripts/`), tests (`tests/`),
 Docker stack (`docker/`). Data persistence: Neo4j (graph) + PostgreSQL (metadata)
-+ Redis (reserved for Celery). Heavy ML (DeBERTa via torch/transformers) is an
-optional `[ml]` extra — the stack runs fully without it.
++ Redis (reserved for Celery). Heavy ML (InLegalBERT / DeBERTa via torch/transformers)
+is an optional `[ml]` extra — the stack runs fully without it.
 
 ## Code Style Guidelines
 - Use descriptive variable names.
@@ -61,8 +60,8 @@ uv sync --extra dev                 # install (uv-first)
 uv run pytest -q                    # tests
 uv run ruff check .                 # lint
 uv run python scripts/run_demo.py   # CLI demo, no infra needed
-uv run uvicorn app.main:app --reload            # API  -> :8000/docs
-uv run streamlit run streamlit_app/Home.py      # UI   -> :8501
+uv run --no-project python -m uvicorn app.main:app --reload   # API  -> :8000/docs
+npm --prefix frontend run dev                                   # UI   -> :3000
 docker compose -f docker/docker-compose.yml up --build   # full stack
 ```
 Rebuild the training corpus / keyword bank: `uv run python scripts/build_training_data.py`.

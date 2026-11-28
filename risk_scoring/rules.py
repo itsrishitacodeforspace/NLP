@@ -1296,6 +1296,134 @@ def rule_missing_dispute_resolution(clauses: List[Clause], summary: ContractSumm
     )
 
 
+_UNILATERAL_MOD_PATTERNS = (
+    r"may\s+(?:modify|amend|change|revise|update)\s+(?:these\s+terms|this\s+agreement|the\s+terms)\s+at\s+any\s+time",
+    r"reserves?\s+the\s+right\s+to\s+(?:modify|amend|change|revise)\s+[^.]{0,60}?(?:sole\s+discretion|without\s+(?:prior\s+)?notice)",
+    r"(?:modify|amend|change|revise)\s+[^.]{0,50}?without\s+(?:prior\s+)?(?:written\s+)?notice",
+    r"continued\s+use\s+(?:of\s+the\s+services?\s+)?(?:shall\s+)?constitutes?\s+(?:your\s+)?acceptance\s+of\s+(?:any\s+)?(?:such\s+)?(?:modified|amended|updated)\s+terms",
+)
+_UNILATERAL_MOD_GUARDS = (
+    "mutual written agreement",
+    "signed by both parties",
+    "prior written consent",
+    "prior written notice of at least",
+)
+
+
+def rule_unilateral_modification(clause: Clause, summary: ContractSummary) -> Optional[RiskFlag]:
+    """LegalBench unfair_tos signal: unilateral change without notice/consent."""
+    lowered = _text_lower(clause)
+    if not lowered:
+        return None
+    for pat in _UNILATERAL_MOD_PATTERNS:
+        m = re.search(pat, lowered)
+        if not m:
+            continue
+        if _trigger_is_negated(lowered, m.start()):
+            continue
+        sentence = _sentence_text(lowered, m.start())
+        if any(guard in sentence for guard in _UNILATERAL_MOD_GUARDS):
+            continue
+        trigger = m.group(0)
+        return RiskFlag(
+            risk_id=f"{clause.clause_id}_RISK_UNFAIR_MOD_001",
+            clause_id=clause.clause_id,
+            rule_id="RISK_UNFAIR_MOD_001",
+            name="Unilateral modification without notice",
+            severity=RiskSeverity.HIGH,
+            explanation=(
+                f"Detected unilateral modification phrasing ({trigger!r}) without "
+                "prior notice or bilateral written consent."
+            ),
+            recommendation=(
+                "Require mutual written amendment signed by authorised signatories, "
+                "or at minimum 30 days' prior written notice with a fee-free termination opt-out."
+            ),
+            score=72.0,
+            evidence_text=trigger,
+            impact_summary=(
+                "One party can alter pricing, SLAs, or legal risk allocation unilaterally "
+                "after execution without the counterparty's agreement."
+            ),
+            affected_parties=_affected_parties(summary, clause.text or "", mutual=True),
+            review_action=(
+                "Verify whether this clause permits unilateral amendment of core economic "
+                "or legal terms and replace with mutual signed amendment language."
+            ),
+            related_clause_ids=_related_ids_from_context(clause),
+            uncertainty_note=(
+                "Evaluated via phrase pattern matching (unfair-terms check); verify whether "
+                "modifications are scoped only to non-material technical policies or documentation."
+            ),
+        )
+    return None
+
+
+def rule_nda_missing_exclusions(clauses: List[Clause], summary: ContractSummary) -> Optional[RiskFlag]:
+    """ContractNLI NDA check: flag NDAs lacking standard public-domain/prior-knowledge carve-outs."""
+    from nlp.nli.contract_nli import evaluate_contract_nli, looks_like_nda
+
+    if not looks_like_nda(summary.title, clauses, contract_type=summary.contract_type.value):
+        return None
+
+    verdicts = {
+        v["hypothesis_id"]: v
+        for v in evaluate_contract_nli(clauses, hypothesis_ids=("nda-8", "nda-9", "nda-10", "nda-7"))
+    }
+    has_public_domain = verdicts.get("nda-8", {}).get("label") == "entailment"
+    has_prior_or_indep = (
+        verdicts.get("nda-9", {}).get("label") == "entailment"
+        or verdicts.get("nda-10", {}).get("label") == "entailment"
+    )
+    if has_public_domain and has_prior_or_indep:
+        return None
+
+    missing_items = []
+    if not has_public_domain:
+        missing_items.append("public-domain carve-out")
+    if verdicts.get("nda-9", {}).get("label") != "entailment":
+        missing_items.append("prior-knowledge exclusion")
+    if verdicts.get("nda-10", {}).get("label") != "entailment":
+        missing_items.append("independent-development exclusion")
+    if verdicts.get("nda-7", {}).get("label") != "entailment":
+        missing_items.append("compelled-disclosure notice procedure")
+
+    return RiskFlag(
+        risk_id="contract_RISK_NDA_001",
+        clause_id=None,
+        rule_id="RISK_NDA_001",
+        name="NDA missing standard confidentiality carve-outs",
+        severity=RiskSeverity.MEDIUM,
+        explanation=(
+            "Standard NDA exclusions were not detected in this confidentiality agreement: "
+            + ", ".join(missing_items)
+            + "."
+        ),
+        recommendation=(
+            "Add standard exclusions for information that (a) enters the public domain without breach, "
+            "(b) was already lawfully known prior to disclosure, (c) is independently developed, or "
+            "(d) is required to be disclosed by law/court order with prompt notice."
+        ),
+        score=55.0,
+        impact_summary=(
+            "Without standard confidentiality exceptions, the Receiving Party can be held in breach "
+            "for using public facts, prior internal know-how, or complying with regulatory subpoenas."
+        ),
+        affected_parties=_affected_parties(summary, "", named="Receiving Party"),
+        review_action=(
+            "Inspect the Confidentiality / Exceptions clauses against standard NDA carve-outs "
+            "(public domain, prior knowledge, independent development, compelled disclosure)."
+        ),
+        search_scope=(
+            f"document-wide ContractNLI hypothesis scan across {len(clauses)} clause(s); "
+            "absence-of-carve-out check - no single span proves a gap"
+        ),
+        uncertainty_note=_phrase_search_uncertainty_note(
+            "An exclusion may be drafted inside a schedule or under a non-standard heading."
+        ),
+    )
+
+
 # ---------------------------------------------------------------------------
 # Risk rule registry
 # ---------------------------------------------------------------------------
@@ -1316,13 +1444,17 @@ RISK_RULES: List[RiskRule] = [
              description="Foreign law applied to a domestic contract.", check=rule_governing_law_mismatch),
     RiskRule(rule_id="RISK_ARB_001", name="Arbitration seat/venue mismatch", severity=RiskSeverity.HIGH, clause_type="Dispute Resolution",
              description="Seat foreign but venue Indian.", check=rule_arbitration_seat_mismatch),
-    # Indian-statutory rules fire ONCE per contract (not per clause).
+    RiskRule(rule_id="RISK_UNFAIR_MOD_001", name="Unilateral modification without notice", severity=RiskSeverity.HIGH, clause_type="ANY",
+             description="Allows one party to alter terms unilaterally without notice or consent.", check=rule_unilateral_modification),
+    # Indian-statutory & NDA contract-level rules fire ONCE per contract.
     RiskRule(rule_id="RISK_STAMP_001", name="Stamp duty language not detected", severity=RiskSeverity.MEDIUM, clause_type="ANY",
              description="Indian Stamp Act requirement unmet.", requires_indian=True, is_contract_level=True, check=rule_missing_stamp_duty),
     RiskRule(rule_id="RISK_TDS_001", name="TDS language not detected", severity=RiskSeverity.LOW, clause_type="ANY",
              description="No TDS deduction reference in payment clause.", requires_indian=True, is_contract_level=True, check=rule_tds_missing),
     RiskRule(rule_id="RISK_S124_001", name="Indemnity may not cover direct losses", severity=RiskSeverity.MEDIUM, clause_type="ANY",
              description="Indian indemnity gap.", requires_indian=True, is_contract_level=True, check=rule_section_124_indemnity),
+    RiskRule(rule_id="RISK_NDA_001", name="NDA missing standard confidentiality carve-outs", severity=RiskSeverity.MEDIUM, clause_type="ANY",
+             description="NDA lacks public-domain/prior-knowledge exclusions.", is_contract_level=True, check=None),
     RiskRule(rule_id="RISK_NONCOMPETE_001", name="Post-employment non-compete may be unenforceable", severity=RiskSeverity.MEDIUM, clause_type="Non-Compete / Non-Solicit",
              description="Post-termination restraint on trade likely void under s. 27 ICA.", requires_indian=True, check=rule_post_employment_non_compete),
 ]
@@ -1666,6 +1798,14 @@ def _contract_level_rules(clauses: List[Clause], summary: ContractSummary) -> Li
             flag = None
         if flag is not None:
             flags.append(flag)
+
+    # ContractNLI NDA safeguard check (contract-level, runs on NDA agreements).
+    try:
+        flag = rule_nda_missing_exclusions(clauses, summary)
+    except Exception:
+        flag = None
+    if flag is not None:
+        flags.append(flag)
 
     # Other Indian-statutory checks run once against the whole contract.
     synthetic = Clause(clause_id="contract", text=text_corpus, clause_types=sorted(detected_types))

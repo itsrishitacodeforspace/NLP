@@ -168,3 +168,64 @@ def map_maud_label(label: str) -> Optional[str]:
         if needle in lowered:
             return target
     return None
+
+
+# ContractNLI hypothesis categories -> internal taxonomy.
+CONTRACTNLI_HYPOTHESIS_TO_INTERNAL = {
+    "nda-1": "Confidentiality",
+    "nda-2": "Confidentiality",
+    "nda-3": "Confidentiality",
+    "nda-4": "Confidentiality",
+    "nda-5": "Intellectual Property",
+    "nda-6": "Confidentiality",
+    "nda-7": "Confidentiality",
+    "nda-8": "Confidentiality",
+    "nda-9": "Confidentiality",
+    "nda-10": "Confidentiality",
+    "nda-11": "Confidentiality",
+    "nda-12": "Intellectual Property",
+    "nda-13": "Term and Renewal",
+    "nda-14": "Non-Compete / Non-Solicit",
+    "nda-15": "Confidentiality",
+    "nda-16": "Warranty",
+    "nda-17": "Miscellaneous",
+}
+
+# LegalBench unfair_tos labels (CLAUDETTE 8-class / 9-class scheme) -> internal taxonomy.
+UNFAIR_TOS_TO_INTERNAL = {
+    "Arbitration": "Dispute Resolution",
+    "Unilateral change": "Change Control",
+    "Content removal": "Termination",
+    "Jurisdiction": "Governing Law",
+    "Choice of law": "Governing Law",
+    "Limitation of liability": "Limitation of Liability",
+    "Unilateral termination": "Termination",
+    "Contract by using": "Acceptance",
+}
+
+
+def map_contractnli_label(hypothesis_id: str) -> Optional[str]:
+    return _map(hypothesis_id, CONTRACTNLI_HYPOTHESIS_TO_INTERNAL)
+
+
+def map_legalbench_task(task_name: str, label: str = "") -> Optional[str]:
+    """Map a LegalBench task/label pair to an internal taxonomy label."""
+    task = (task_name or "").strip().lower()
+    if task.startswith("contract_nli"):
+        return "Confidentiality"
+    if task == "unfair_tos":
+        mapped = _map(label, UNFAIR_TOS_TO_INTERNAL)
+        if mapped:
+            return mapped
+    if task.startswith("cuad_"):
+        suffix = task[len("cuad_"):].replace("_", " ").replace("-", " ")
+        mapped = _map(suffix, CUAD_TO_INTERNAL)
+        if mapped:
+            return mapped
+        # Fall back to question-hint keywords (governing law, audit rights, etc.)
+        for needle, target in MAUD_QUESTION_HINTS.items():
+            if needle in suffix:
+                return target
+    if task.startswith("maud"):
+        return map_maud_label(label) or "Compliance"
+    return None

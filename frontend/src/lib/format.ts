@@ -36,6 +36,12 @@ export const JOB_STATUS_LABEL: Record<JobStatus, string> = {
   failed: 'Failed',
 };
 
+/** Grammar-safe singular/plural count formatting. */
+export function pluralize(count: number, singular: string, plural?: string): string {
+  const word = count === 1 ? singular : (plural ?? `${singular}s`);
+  return `${count} ${word}`;
+}
+
 /** Map a job message to a truthful pipeline stage label (no invented %). */
 export function jobStageLabel(status: JobStatus, message?: string | null): string {
   switch (status) {

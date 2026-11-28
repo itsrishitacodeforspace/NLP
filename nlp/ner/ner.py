@@ -16,6 +16,7 @@ from typing import Dict, List, Optional
 
 from app.models.schemas import Entity
 from app.utils.text import clean_text
+from nlp.ner.indian_legal_ner import extract_indian_legal_entities
 
 # ---------------------------------------------------------------------------
 # Regex patterns
@@ -176,12 +177,18 @@ def extract_entities(text: str, *, clause_text: Optional[str] = None) -> Extract
     # Locations (jurisdictions / cities / seats)
     entities.extend(_scan_locations(scan_text))
 
-    # DeBERTa NER enrichment (optional)
-    try:
-        from nlp.ner.ner_ml import enrich_entities_with_deberta
+    # Indian Legal Entities (STATUTE, PROVISION, COURT, PRECEDENT — OpenNyAI scheme)
+    entities.extend(extract_indian_legal_entities(scan_text))
 
-        enriched = enrich_entities_with_deberta(scan_text, existing=entities)
-        entities = enriched
+    # Optional ML NER enrichment (OpenNyAI spaCy + Transformer token classification)
+    try:
+        from nlp.ner.ner_ml import (
+            enrich_entities_with_deberta,
+            enrich_entities_with_opennyai,
+        )
+
+        entities = enrich_entities_with_opennyai(scan_text, existing=entities)
+        entities = enrich_entities_with_deberta(scan_text, existing=entities)
     except Exception:
         pass
 

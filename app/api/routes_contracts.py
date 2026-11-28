@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, Body, Depends, File, Form, HTTPException, Query, UploadFile
 from starlette.concurrency import run_in_threadpool
 
 from app.api.deps import Principal, get_current_principal, require_role
@@ -15,13 +15,18 @@ from app.db.postgres import upsert_contract_metadata
 from app.db.queries import write_analysis
 from app.models.schemas import (
     AnalysisResult,
+    ContractNLICheckResponse,
     ContractType,
     JobInfo,
     JobStatus,
     PartySide,
+    SampleAnalyzeRequest,
+    SampleContractDetail,
+    SampleContractListResponse,
 )
 from app.services.analyzer import analyse_bytes
 from app.services.jobs import create_job, run_in_background
+from app.services.samples import get_sample_detail, list_samples, read_sample_payload
 
 router = APIRouter(prefix="/api/v1/contracts", tags=["contracts"])
 logger = get_logger()
@@ -32,6 +37,102 @@ _ALLOWED_EXT = {".pdf", ".docx", ".txt", ".md"}
 
 def _ext_of(name: str) -> str:
     return "." + name.rsplit(".", 1)[-1].lower() if "." in name else ""
+
+
+async def _enqueue_analysis(
+    *,
+    filename: str,
+    contents: bytes,
+    contract_type: ContractType,
+    user_role: PartySide,
+    jurisdiction: str,
+    principal: Principal,
+) -> JobInfo:
+    """Create a job and enqueue background contract analysis."""
+    settings = get_settings()
+    contract_id = _contract_id_for(filename, contents)
+    owner = principal.username if principal.authenticated else ""
+    job = await run_in_threadpool(create_job, contract_id, owner)
+
+    def worker(info: JobInfo) -> AnalysisResult:
+        def update_progress(p: float, msg: str) -> None:
+            _update(info.job_id, progress=p, message=msg)
+
+        update_progress(0.1, "Parsing document")
+        try:
+            result = analyse_bytes(
+                contents,
+                filename,
+                contract_id=contract_id,
+                contract_type=contract_type,
+                user_role=user_role,
+                jurisdiction=jurisdiction,
+                enable_ocr=settings.enable_ocr_fallback,
+            )
+        except (DocumentParseError, UnsupportedFormatError) as exc:
+            raise RuntimeError(str(exc)) from exc
+        update_progress(0.7, "Persisting to graph")
+        write_analysis(result)
+        update_progress(0.85, "Saving metadata")
+        upsert_contract_metadata(
+            {
+                "contract_id": contract_id,
+                "title": result.contract.title,
+                "file_name": result.contract.file_name,
+                "contract_type": result.contract.contract_type.value,
+                "owner": owner,
+                "status": "succeeded",
+                "overall_risk_score": result.contract.overall_risk_score,
+                "overall_risk_level": result.contract.overall_risk_level.value,
+                "payload": {"warnings": result.warnings, "obligation_count": len(result.obligations)},
+            }
+        )
+        update_progress(1.0, "Done")
+        return result
+
+    run_in_background(worker, job.job_id, contract_id)
+    return job
+
+
+@router.get("/samples", response_model=SampleContractListResponse)
+def list_synthetic_samples(
+    category: Optional[str] = Query(None),
+    search: Optional[str] = Query(None),
+    limit: int = Query(240, ge=1, le=240),
+    offset: int = Query(0, ge=0),
+):
+    """List curated synthetic contracts available for live demo analysis."""
+    return list_samples(category=category, search=search, limit=limit, offset=offset)
+
+
+@router.get("/samples/{sample_id}", response_model=SampleContractDetail)
+def get_synthetic_sample(sample_id: str):
+    """Fetch metadata and full text for an allowlisted synthetic contract."""
+    detail = get_sample_detail(sample_id)
+    if detail is None:
+        raise HTTPException(status_code=404, detail="Synthetic sample not found")
+    return detail
+
+
+@router.post("/samples/{sample_id}/analyze", response_model=JobInfo)
+async def analyze_synthetic_sample(
+    sample_id: str,
+    payload: SampleAnalyzeRequest = Body(default_factory=SampleAnalyzeRequest),
+    principal: Principal = Depends(require_role("admin", "analyst")),
+):
+    """Enqueue live analysis for a curated synthetic contract sample."""
+    loaded = read_sample_payload(sample_id)
+    if loaded is None:
+        raise HTTPException(status_code=404, detail="Synthetic sample not found")
+    summary, contract_type, contents = loaded
+    return await _enqueue_analysis(
+        filename=summary.file_name,
+        contents=contents,
+        contract_type=contract_type,
+        user_role=payload.user_role,
+        jurisdiction=payload.jurisdiction,
+        principal=principal,
+    )
 
 
 @router.post("/upload", response_model=JobInfo)
@@ -70,47 +171,14 @@ async def upload_contract(
     if not contents.strip():
         raise HTTPException(status_code=400, detail="The uploaded file is empty.")
 
-    contract_id = _contract_id_for(filename, contents)
-    owner = principal.username if principal.authenticated else ""
-    job = await run_in_threadpool(create_job, contract_id, owner)
-
-    def worker(info: JobInfo) -> AnalysisResult:
-        def update_progress(p: float, msg: str) -> None:
-            _update(info.job_id, progress=p, message=msg)
-        update_progress(0.1, "Parsing document")
-        try:
-            result = analyse_bytes(
-                contents,
-                filename,
-                contract_id=contract_id,
-                contract_type=contract_type,
-                user_role=user_role,
-                jurisdiction=jurisdiction,
-                enable_ocr=settings.enable_ocr_fallback,
-            )
-        except (DocumentParseError, UnsupportedFormatError) as exc:
-            raise RuntimeError(str(exc)) from exc
-        update_progress(0.7, "Persisting to graph")
-        write_analysis(result)
-        update_progress(0.85, "Saving metadata")
-        upsert_contract_metadata(
-            {
-                "contract_id": contract_id,
-                "title": result.contract.title,
-                "file_name": result.contract.file_name,
-                "contract_type": result.contract.contract_type.value,
-                "owner": owner,
-                "status": "succeeded",
-                "overall_risk_score": result.contract.overall_risk_score,
-                "overall_risk_level": result.contract.overall_risk_level.value,
-                "payload": {"warnings": result.warnings, "obligation_count": len(result.obligations)},
-            }
-        )
-        update_progress(1.0, "Done")
-        return result
-
-    run_in_background(worker, job.job_id, contract_id)
-    return job
+    return await _enqueue_analysis(
+        filename=filename,
+        contents=contents,
+        contract_type=contract_type,
+        user_role=user_role,
+        jurisdiction=jurisdiction,
+        principal=principal,
+    )
 
 
 def _job_or_error(job: Optional[JobInfo], *, processing_detail: str) -> JobInfo:
@@ -172,6 +240,21 @@ def contract_risks(contract_id: str, principal: Principal = Depends(get_current_
         processing_detail="Contract still processing",
     )
     return {"risks": job.result.risks}
+
+
+@router.get("/{contract_id}/nda-check", response_model=ContractNLICheckResponse)
+def contract_nda_check(contract_id: str, principal: Principal = Depends(get_current_principal)):
+    """Return the 17-hypothesis ContractNLI verification checklist for the contract."""
+    from nlp.nli.contract_nli import evaluate_contract_nli
+
+    job = _job_or_error(
+        _latest_job_for(contract_id, owner=_owner_scope(principal)),
+        processing_detail="Contract still processing",
+    )
+    verdicts = job.result.nda_nli
+    if verdicts is None:
+        verdicts = evaluate_contract_nli(job.result.clauses)
+    return {"contract_id": contract_id, "hypotheses": verdicts}
 
 
 # ---------------------------------------------------------------------------

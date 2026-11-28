@@ -231,7 +231,19 @@ def classify_clause(
     if rule_based_only:
         return rule_result
 
-    ml_result = _classify_with_tfidf(text)
+    ml_result = None
+    try:
+        from app.core.config import get_settings
+
+        if get_settings().enable_ml_encoder:
+            from nlp.clause_classification.classifier_ml import classify_with_transformer
+
+            ml_result = classify_with_transformer(text)
+    except Exception:
+        ml_result = None
+
+    if not ml_result or not ml_result.labels:
+        ml_result = _classify_with_tfidf(text)
     if not ml_result or not ml_result.labels:
         return rule_result
 

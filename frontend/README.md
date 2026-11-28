@@ -70,7 +70,7 @@ cp .env.example .env.local
 
 | Variable            | Default                  | Purpose |
 |---------------------|--------------------------|---------|
-| `BACKEND_URL`       | `http://127.0.0.1:8010`  | Base URL of the FastAPI backend (no trailing slash). Used by the dev rewrite proxy in `next.config.mjs`. |
+| `BACKEND_URL`       | `http://127.0.0.1:8000`  | Base URL of the FastAPI backend (no trailing slash). Used by the dev rewrite proxy in `next.config.mjs`. |
 | `AUTH_ENABLED`      | `false`                  | Mirror of the backend flag; when `true` the login form is offered. The backend is authoritative — the frontend discovers the real state via `GET /api/v1/auth/me`. |
 | `AUTH_STORAGE_KEY`  | `bharatcontract.token`   | `localStorage` key for the bearer token. **Do not rename casually** — stored sessions break. |
 
@@ -79,15 +79,12 @@ cp .env.example .env.local
 The frontend talks to the FastAPI backend in `../` (the repo root).
 
 ```bash
-cd /marimo/nlp
 uv sync --extra dev
-uv run uvicorn app.main:app --port 8000 --reload
+uv run --no-project python -m uvicorn app.main:app --port 8000 --reload
 ```
 
-The frontend expects the backend at `BACKEND_URL`. In this environment port
-8000 is occupied by an unrelated proxy, so the backend runs on **8010**
-(matching the `.env.example` default); in a standard deployment use 8000 and
-set `BACKEND_URL=http://localhost:8000`.
+The frontend defaults `BACKEND_URL` to `http://127.0.0.1:8000`, matching
+FastAPI's default port `8000` (override `BACKEND_URL` if running on another port).
 
 > Note: the API paths are versioned — the real routes live under
 > `/api/v1/...` (see `openapi.json`).
@@ -98,7 +95,7 @@ set `BACKEND_URL=http://localhost:8000`.
 
 ```bash
 # 1. Refresh the spec from a running backend (writes frontend/openapi.json):
-curl -s http://127.0.0.1:8010/openapi.json -o frontend/openapi.json
+curl -s http://127.0.0.1:8000/openapi.json -o frontend/openapi.json
 
 # 2. Regenerate the TS types:
 npm run generate:api
@@ -124,17 +121,13 @@ If you instead call the backend **cross-origin directly** (e.g. you set
 `BACKEND_URL` and disable the rewrite, or run the UI on a different host),
 the backend must allow your origin via `CORS_ORIGINS`.
 
-- The backend's `CORS_ORIGINS` default is
-  `http://localhost:8501,http://127.0.0.1:8501` (the Streamlit dashboard).
-  It does **not** include `:3000`.
+- The backend's `CORS_ORIGINS` default already includes
+  `http://localhost:3000` and `http://127.0.0.1:3000`.
 - **`localhost` and `127.0.0.1` are DIFFERENT origins.** If your browser is
-  navigating to `http://localhost:3000`, you must add that exact origin —
-  `http://127.0.0.1:3000` will not match, and vice versa.
+  navigating to a custom origin, add that exact origin to `CORS_ORIGINS`.
 
 ```bash
-# Backend env (the user makes this change; the frontend does NOT modify
-# backend config):
-CORS_ORIGINS='["http://localhost:3000","http://localhost:8501"]'
+CORS_ORIGINS='["http://localhost:3000","http://127.0.0.1:3000"]'
 ```
 
 ## Authentication setup

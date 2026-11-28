@@ -41,6 +41,7 @@ import {
   scoreBreakdownTerms,
 } from '@/features/risks';
 import { SEVERITY_META, SEVERITY_ORDER, toSeverity } from '@/lib/severity';
+import { pluralize } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import type { RiskFlag } from '@/types';
 
@@ -499,7 +500,7 @@ export default function RisksPage() {
   const risks = risksQ.data.risks;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-6">
+    <div className="space-y-6">
       <header className="space-y-1">
         <h1 className="font-display text-2xl font-semibold tracking-tight">Risk dashboard</h1>
         <p className="text-sm text-muted-foreground">
@@ -515,7 +516,7 @@ export default function RisksPage() {
           <CardHeader>
             <CardTitle>Overall risk</CardTitle>
             <CardDescription>
-              {summary.clause_count} clauses · {risks.length} finding{risks.length === 1 ? '' : 's'}
+              {pluralize(summary.clause_count, 'clause')} · {pluralize(risks.length, 'finding')}
             </CardDescription>
           </CardHeader>
           <CardContent>

@@ -16,6 +16,7 @@ import { Disclaimer } from '@/components/layout/disclaimer';
 import { ObligationsTable } from '@/components/obligations/obligations-table';
 import { ObligationsTimeline } from '@/components/obligations/obligations-timeline';
 import { useContractSummary, useObligations } from '@/features/analysis/use-analysis';
+import { pluralize } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
 type View = 'table' | 'timeline';
@@ -50,7 +51,7 @@ export default function ObligationsPage() {
   const obligations = obligationsQ.data.obligations;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-6">
+    <div className="space-y-6">
       <header className="space-y-1">
         <h1 className="font-display text-2xl font-semibold tracking-tight">Obligation tracker</h1>
         <p className="text-sm text-muted-foreground">
@@ -59,7 +60,7 @@ export default function ObligationsPage() {
             <> · {summary.parties.join(' · ')}</>
           ) : null}
           {typeof summary?.obligation_count === 'number' ? (
-            <span className="text-muted-foreground"> · {obligations.length} obligations</span>
+            <span className="text-muted-foreground"> · {pluralize(obligations.length, 'obligation')}</span>
           ) : null}
         </p>
       </header>

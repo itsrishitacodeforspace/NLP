@@ -78,7 +78,7 @@ export function FindingDetail({ risk, onGoToClause, hasRisks }: FindingDetailPro
             ? 'Click a highlighted passage in the document or an item in the findings list to inspect its explanation, evidence, and suggested review action.'
             : 'No risk findings were produced for this contract.'
         }
-        className="h-full"
+        className="py-12"
       />
     );
   }

@@ -4,14 +4,14 @@ import { expect, test } from '@playwright/test';
  * OPT-IN e2e against the real FastAPI backend.
  *
  * Run with:  RUN_E2E_BACKEND=1 npm run e2e
- * (and the backend reachable at BACKEND_URL, default http://127.0.0.1:8010).
+ * (and the backend reachable at BACKEND_URL, default http://127.0.0.1:8000).
  *
  * Skipped entirely when the flag is unset or the backend is unreachable, so
  * it never fails in an environment without the API. The probe is a real
  * `test` (so it shows up as skipped, not as a broken suite) and the live
  * test depends on it.
  */
-const BACKEND = process.env.BACKEND_URL || 'http://127.0.0.1:8010';
+const BACKEND = process.env.BACKEND_URL || 'http://127.0.0.1:8000';
 const OPT_IN = process.env.RUN_E2E_BACKEND === '1' || process.env.RUN_E2E_BACKEND === 'true';
 
 test.describe('real backend (live)', () => {
