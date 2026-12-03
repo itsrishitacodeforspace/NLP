@@ -349,11 +349,17 @@ uv sync --extra dev
 # Optional spaCy English pipeline
 # uv run --no-project python -m spacy download en_core_web_sm
 
+# Optional Tesseract OCR engine (scanned-PDF fallback; Windows: UB Mannheim build)
+# winget install UB-Mannheim.TesseractOCR
+# then add "C:\Program Files\Tesseract-OCR" to PATH (pytesseract finds it via PATH)
+
 # Next.js 14 "Redline" web frontend
 cd frontend && npm install && cd ..
 ```
 
 > **Windows Note:** Always invoke Python commands via `uv run --no-project python -m <module>` (for example `uv run --no-project python -m uvicorn app.main:app` or `-m pytest`) to avoid `uv` script-trampoline canonicalization errors.
+
+> **Windows `NODE_ENV` Note:** If `NODE_ENV=production` is set machine-wide, `npm install` silently omits devDependencies and `next dev` fails to compile Tailwind CSS (`ModuleParseError` on `@tailwind`). Override per command: `set NODE_ENV=development&& npm run dev` (and `npm run test`), and leave `NODE_ENV` **unset** for `npm run build` (forcing `development` there mixes dev/prod React runtimes and breaks prerendering). Never run `npm run build` while `npm run dev` is running — both share `frontend/.next` and the build will corrupt the dev server's chunks (`Cannot find module './<chunk>.js'`).
 
 ### 2. Run Backend + Web Frontend (Zero Infrastructure Needed)
 ```bash
