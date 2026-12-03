@@ -1,0 +1,561 @@
+[
+  {
+    "meta": {
+      "commit": "4e03e16a73e815f26386df0f937b1c01fe490c1c",
+      "date": "2026-12-03",
+      "machine": "AMD Ryzen 9 8940HX, 15.2 GB RAM, Windows 11 Home, Python 3.12.14, uv 0.12.5, tesseract 5.4.0",
+      "config": "repo defaults via env override ENABLE_ML_ENCODER=false (local .env sets true; overridden per command), ENABLE_OCR_FALLBACK=true unless stated",
+      "data_sources": {
+        "E1": "SYNTHETIC",
+        "E2": "SYNTHETIC",
+        "E3": "LOCAL",
+        "E4": "not run",
+        "E5": "SYNTHETIC",
+        "E6": "SYNTHETIC",
+        "E7": "LOCAL",
+        "E8": "not run"
+      }
+    },
+    "E1": {
+      "pytest": {
+        "total": 573,
+        "passed": 548,
+        "failed": 12,
+        "errors": 2,
+        "skipped": 11,
+        "failing": [
+          {
+            "kind": "FAILED",
+            "name": "tests.test_evaluation_harness::test_no_unexpected_regressions"
+          },
+          {
+            "kind": "FAILED",
+            "name": "tests.test_evaluation_harness::test_known_limitations_match_declared"
+          },
+          {
+            "kind": "FAILED",
+            "name": "tests.test_legal_nlp_benchmarks::test_config_defaults_use_indian_legal_backbones"
+          },
+          {
+            "kind": "FAILED",
+            "name": "tests.test_legal_nlp_benchmarks::test_ml_adapters_degrade_gracefully_when_disabled"
+          },
+          {
+            "kind": "FAILED",
+            "name": "tests.test_no_stale_duplicates::test_root_duplicates_are_identical_or_shimmed"
+          },
+          {
+            "kind": "FAILED",
+            "name": "tests.test_no_stale_duplicates::test_duplicate_inventory_is_complete"
+          },
+          {
+            "kind": "FAILED",
+            "name": "tests.test_pipeline_hardening::test_ocr_unavailable_warns_on_low_text_pages"
+          },
+          {
+            "kind": "FAILED",
+            "name": "tests.test_realistic_fixtures::test_scanned_pdf_graceful_failure"
+          },
+          {
+            "kind": "FAILED",
+            "name": "tests.test_realistic_fixtures::test_large_txt_truncation_path"
+          },
+          {
+            "kind": "FAILED",
+            "name": "tests.test_regression_detector.TestRegressionDetector::test_cli_normal_clean_comparison_exits_0"
+          },
+          {
+            "kind": "FAILED",
+            "name": "tests.test_risk_model::test_weak_label_uses_rules_and_type_priors"
+          },
+          {
+            "kind": "ERROR",
+            "name": "tests.test_rules_vs_hybrid::test_script_runs_on_20_rows_and_writes_required_keys"
+          },
+          {
+            "kind": "ERROR",
+            "name": "tests.test_rules_vs_hybrid::test_honesty_banner_present_in_outputs"
+          },
+          {
+            "kind": "FAILED",
+            "name": "tests.test_zz_probe::test_probe"
+          }
+        ]
+      },
+      "demo": {
+        "clauses": 12,
+        "obligations": 13,
+        "risk_score": 100.0,
+        "top_risks": [
+          "Automatic renewal (medium)",
+          "Broad indemnification (high)",
+          "Uncapped liability (critical)",
+          "Very tight breach-notification window (medium)",
+          "Arbitration seat vs. venue mismatch (high)"
+        ]
+      },
+      "evaluation": {
+        "cases": 17,
+        "passing": 16,
+        "known_limitations": 0,
+        "regressions": 1,
+        "regression_cases": [
+          "complete_contract"
+        ],
+        "invariants": {
+          "model_findings_are_unverified": "OK",
+          "clause_rule_findings_have_direct_span": "OK",
+          "contract_level_findings_are_scoped_unverified": "OK"
+        }
+      },
+      "provenance": {
+        "failures": 5,
+        "missing": [
+          "data\\processed\\clause_classifier.csv",
+          "data\\processed\\cuad_keyword_bank.json",
+          "data\\processed\\cuad_examples.jsonl",
+          "data\\processed\\maud_examples.jsonl",
+          "data\\processed\\unified_examples.jsonl"
+        ]
+      }
+    },
+    "E2": {
+      "RISK_LIABILITY_001": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 88,
+        "tn": 152,
+        "n": 240,
+        "gt_label": "has_uncapped_liability",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "recall_by_category": {
+          "Consulting": {
+            "n": 30,
+            "n_gt_pos": 13,
+            "tp": 0,
+            "fn": 13,
+            "recall": 0.0
+          },
+          "Employment": {
+            "n": 30,
+            "n_gt_pos": 8,
+            "tp": 0,
+            "fn": 8,
+            "recall": 0.0
+          },
+          "Lease": {
+            "n": 30,
+            "n_gt_pos": 8,
+            "tp": 0,
+            "fn": 8,
+            "recall": 0.0
+          },
+          "MSA": {
+            "n": 30,
+            "n_gt_pos": 9,
+            "tp": 0,
+            "fn": 9,
+            "recall": 0.0
+          },
+          "NDA": {
+            "n": 30,
+            "n_gt_pos": 11,
+            "tp": 0,
+            "fn": 11,
+            "recall": 0.0
+          },
+          "SPA": {
+            "n": 30,
+            "n_gt_pos": 16,
+            "tp": 0,
+            "fn": 16,
+            "recall": 0.0
+          },
+          "Service": {
+            "n": 30,
+            "n_gt_pos": 10,
+            "tp": 0,
+            "fn": 10,
+            "recall": 0.0
+          },
+          "Vendor": {
+            "n": 30,
+            "n_gt_pos": 13,
+            "tp": 0,
+            "fn": 13,
+            "recall": 0.0
+          }
+        }
+      },
+      "RISK_RENEWAL_001": {
+        "tp": 95,
+        "fp": 0,
+        "fn": 0,
+        "tn": 145,
+        "n": 240,
+        "gt_label": "auto_renew",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "recall_by_category": {
+          "Consulting": {
+            "n": 30,
+            "n_gt_pos": 14,
+            "tp": 14,
+            "fn": 0,
+            "recall": 1.0
+          },
+          "Employment": {
+            "n": 30,
+            "n_gt_pos": 11,
+            "tp": 11,
+            "fn": 0,
+            "recall": 1.0
+          },
+          "Lease": {
+            "n": 30,
+            "n_gt_pos": 16,
+            "tp": 16,
+            "fn": 0,
+            "recall": 1.0
+          },
+          "MSA": {
+            "n": 30,
+            "n_gt_pos": 11,
+            "tp": 11,
+            "fn": 0,
+            "recall": 1.0
+          },
+          "NDA": {
+            "n": 30,
+            "n_gt_pos": 9,
+            "tp": 9,
+            "fn": 0,
+            "recall": 1.0
+          },
+          "SPA": {
+            "n": 30,
+            "n_gt_pos": 12,
+            "tp": 12,
+            "fn": 0,
+            "recall": 1.0
+          },
+          "Service": {
+            "n": 30,
+            "n_gt_pos": 11,
+            "tp": 11,
+            "fn": 0,
+            "recall": 1.0
+          },
+          "Vendor": {
+            "n": 30,
+            "n_gt_pos": 11,
+            "tp": 11,
+            "fn": 0,
+            "recall": 1.0
+          }
+        }
+      },
+      "RISK_ARB_001": {
+        "tp": 87,
+        "fp": 0,
+        "fn": 18,
+        "tn": 135,
+        "n": 240,
+        "gt_label": "arbitration_seat in {Singapore, London}",
+        "precision": 1.0,
+        "recall": 0.829,
+        "f1": 0.906,
+        "recall_by_category": {
+          "Consulting": {
+            "n": 30,
+            "n_gt_pos": 15,
+            "tp": 13,
+            "fn": 2,
+            "recall": 0.867
+          },
+          "Employment": {
+            "n": 30,
+            "n_gt_pos": 10,
+            "tp": 8,
+            "fn": 2,
+            "recall": 0.8
+          },
+          "Lease": {
+            "n": 30,
+            "n_gt_pos": 18,
+            "tp": 16,
+            "fn": 2,
+            "recall": 0.889
+          },
+          "MSA": {
+            "n": 30,
+            "n_gt_pos": 14,
+            "tp": 10,
+            "fn": 4,
+            "recall": 0.714
+          },
+          "NDA": {
+            "n": 30,
+            "n_gt_pos": 13,
+            "tp": 12,
+            "fn": 1,
+            "recall": 0.923
+          },
+          "SPA": {
+            "n": 30,
+            "n_gt_pos": 15,
+            "tp": 11,
+            "fn": 4,
+            "recall": 0.733
+          },
+          "Service": {
+            "n": 30,
+            "n_gt_pos": 9,
+            "tp": 7,
+            "fn": 2,
+            "recall": 0.778
+          },
+          "Vendor": {
+            "n": 30,
+            "n_gt_pos": 11,
+            "tp": 10,
+            "fn": 1,
+            "recall": 0.909
+          }
+        }
+      },
+      "RISK_GOV_001": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 36,
+        "tn": 204,
+        "n": 240,
+        "gt_label": "governing_law not containing 'India'",
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "recall_by_category": {
+          "Consulting": {
+            "n": 30,
+            "n_gt_pos": 6,
+            "tp": 0,
+            "fn": 6,
+            "recall": 0.0
+          },
+          "Employment": {
+            "n": 30,
+            "n_gt_pos": 1,
+            "tp": 0,
+            "fn": 1,
+            "recall": 0.0
+          },
+          "Lease": {
+            "n": 30,
+            "n_gt_pos": 9,
+            "tp": 0,
+            "fn": 9,
+            "recall": 0.0
+          },
+          "MSA": {
+            "n": 30,
+            "n_gt_pos": 1,
+            "tp": 0,
+            "fn": 1,
+            "recall": 0.0
+          },
+          "NDA": {
+            "n": 30,
+            "n_gt_pos": 3,
+            "tp": 0,
+            "fn": 3,
+            "recall": 0.0
+          },
+          "SPA": {
+            "n": 30,
+            "n_gt_pos": 5,
+            "tp": 0,
+            "fn": 5,
+            "recall": 0.0
+          },
+          "Service": {
+            "n": 30,
+            "n_gt_pos": 7,
+            "tp": 0,
+            "fn": 7,
+            "recall": 0.0
+          },
+          "Vendor": {
+            "n": 30,
+            "n_gt_pos": 4,
+            "tp": 0,
+            "fn": 4,
+            "recall": 0.0
+          }
+        }
+      }
+    },
+    "E3": {
+      "variant": {
+        "n": 20,
+        "fired": 0,
+        "recall": 0.0
+      },
+      "control": {
+        "n": 20,
+        "fired": 20,
+        "recall": 1.0
+      }
+    },
+    "E4": {
+      "status": "not_run",
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: 'data\\\\processed\\\\clause_classifier.csv'",
+      "note": "needs data/processed/clause_classifier.csv (missing); held-out eval skipped for the same reason"
+    },
+    "E5": {
+      "n": 240,
+      "errors": 0,
+      "mean_sec": 0.1228,
+      "median_sec": 0.098,
+      "p95_sec": 0.1067,
+      "max_sec": 5.7914,
+      "min_sec": 0.0941,
+      "total_sum_sec": 29.48
+    },
+    "E6": {
+      "booster_on": {
+        "total_findings": 2092,
+        "ml_findings": 1400
+      },
+      "booster_off": {
+        "total_findings": 692,
+        "ml_findings": 0
+      },
+      "contracts_changed": 240,
+      "examples": [
+        {
+          "file": "data/fake_contracts/msa/msa_contract_01.txt",
+          "only_on": [
+            "exp_001_c009_ML_RISK_001",
+            "exp_001_c011_ML_RISK_001",
+            "exp_001_c014_ML_RISK_001"
+          ],
+          "only_off": []
+        },
+        {
+          "file": "data/fake_contracts/msa/msa_contract_02.txt",
+          "only_on": [
+            "exp_002_c009_ML_RISK_001",
+            "exp_002_c011_ML_RISK_001",
+            "exp_002_c014_ML_RISK_001"
+          ],
+          "only_off": []
+        },
+        {
+          "file": "data/fake_contracts/msa/msa_contract_03.txt",
+          "only_on": [
+            "exp_003_c009_ML_RISK_001",
+            "exp_003_c011_ML_RISK_001",
+            "exp_003_c014_ML_RISK_001"
+          ],
+          "only_off": []
+        },
+        {
+          "file": "data/fake_contracts/msa/msa_contract_04.txt",
+          "only_on": [
+            "exp_004_c009_ML_RISK_001",
+            "exp_004_c011_ML_RISK_001",
+            "exp_004_c014_ML_RISK_001"
+          ],
+          "only_off": []
+        },
+        {
+          "file": "data/fake_contracts/msa/msa_contract_05.txt",
+          "only_on": [
+            "exp_005_c009_ML_RISK_001",
+            "exp_005_c011_ML_RISK_001",
+            "exp_005_c014_ML_RISK_001"
+          ],
+          "only_off": []
+        }
+      ]
+    },
+    "E7": {
+      "cer": [
+        {
+          "file": "nda_contract_01.txt",
+          "pdf": "experiments\\results\\raw\\e7_pdfs\\nda_contract_01_image_only.pdf",
+          "source_chars": 6633,
+          "ocr_chars": 6639,
+          "levenshtein": 84,
+          "cer": 0.013,
+          "cer_whitespace_normalized": 0.003,
+          "pages": 3
+        },
+        {
+          "file": "nda_contract_02.txt",
+          "pdf": "experiments\\results\\raw\\e7_pdfs\\nda_contract_02_image_only.pdf",
+          "source_chars": 6601,
+          "ocr_chars": 6610,
+          "levenshtein": 78,
+          "cer": 0.012,
+          "cer_whitespace_normalized": 0.002,
+          "pages": 3
+        },
+        {
+          "file": "nda_contract_03.txt",
+          "pdf": "experiments\\results\\raw\\e7_pdfs\\nda_contract_03_image_only.pdf",
+          "source_chars": 6596,
+          "ocr_chars": 6599,
+          "levenshtein": 92,
+          "cer": 0.014,
+          "cer_whitespace_normalized": 0.005,
+          "pages": 3
+        }
+      ],
+      "analyse_ocr_on": [
+        {
+          "file": "nda_contract_01_image_only.pdf",
+          "produced_clauses": "yes",
+          "clause_count": 23,
+          "chars_in_clauses": 6599
+        },
+        {
+          "file": "nda_contract_02_image_only.pdf",
+          "produced_clauses": "yes",
+          "clause_count": 23,
+          "chars_in_clauses": 6572
+        },
+        {
+          "file": "nda_contract_03_image_only.pdf",
+          "produced_clauses": "yes",
+          "clause_count": 24,
+          "chars_in_clauses": 6559
+        }
+      ],
+      "analyse_ocr_off": [
+        {
+          "file": "nda_contract_01_image_only.pdf",
+          "produced_clauses": "no",
+          "error": "DocumentParseError: Document has no extractable text. The document may be image-only (scanned); install tesseract-ocr for OCR support."
+        },
+        {
+          "file": "nda_contract_02_image_only.pdf",
+          "produced_clauses": "no",
+          "error": "DocumentParseError: Document has no extractable text. The document may be image-only (scanned); install tesseract-ocr for OCR support."
+        },
+        {
+          "file": "nda_contract_03_image_only.pdf",
+          "produced_clauses": "no",
+          "error": "DocumentParseError: Document has no extractable text. The document may be image-only (scanned); install tesseract-ocr for OCR support."
+        }
+      ]
+    },
+    "E8": {
+      "status": "not_run",
+      "reason": "requires user-provided labels for 10 real contracts (brief section 3)"
+    }
+  }
+]

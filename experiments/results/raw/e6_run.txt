@@ -1,0 +1,60 @@
+{
+  "booster_on": {
+    "total_findings": 2092,
+    "ml_findings": 1400
+  },
+  "booster_off": {
+    "total_findings": 692,
+    "ml_findings": 0
+  },
+  "contracts_changed": 240,
+  "examples": [
+    {
+      "file": "data/fake_contracts/msa/msa_contract_01.txt",
+      "only_on": [
+        "exp_001_c009_ML_RISK_001",
+        "exp_001_c011_ML_RISK_001",
+        "exp_001_c014_ML_RISK_001"
+      ],
+      "only_off": []
+    },
+    {
+      "file": "data/fake_contracts/msa/msa_contract_02.txt",
+      "only_on": [
+        "exp_002_c009_ML_RISK_001",
+        "exp_002_c011_ML_RISK_001",
+        "exp_002_c014_ML_RISK_001"
+      ],
+      "only_off": []
+    },
+    {
+      "file": "data/fake_contracts/msa/msa_contract_03.txt",
+      "only_on": [
+        "exp_003_c009_ML_RISK_001",
+        "exp_003_c011_ML_RISK_001",
+        "exp_003_c014_ML_RISK_001"
+      ],
+      "only_off": []
+    },
+    {
+      "file": "data/fake_contracts/msa/msa_contract_04.txt",
+      "only_on": [
+        "exp_004_c009_ML_RISK_001",
+        "exp_004_c011_ML_RISK_001",
+        "exp_004_c014_ML_RISK_001"
+      ],
+      "only_off": []
+    },
+    {
+      "file": "data/fake_contracts/msa/msa_contract_05.txt",
+      "only_on": [
+        "exp_005_c009_ML_RISK_001",
+        "exp_005_c011_ML_RISK_001",
+        "exp_005_c014_ML_RISK_001"
+      ],
+      "only_off": []
+    }
+  ]
+}
+chart written
+EXIT=0  

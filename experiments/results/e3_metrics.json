@@ -1,0 +1,12 @@
+{
+  "variant": {
+    "n": 20,
+    "fired": 0,
+    "recall": 0.0
+  },
+  "control": {
+    "n": 20,
+    "fired": 20,
+    "recall": 1.0
+  }
+}

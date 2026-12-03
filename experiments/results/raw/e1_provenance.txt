@@ -1,0 +1,8 @@
+FAIL  data\processed\clause_classifier.csv (missing)
+FAIL  data\processed\cuad_keyword_bank.json (missing)
+FAIL  data\processed\cuad_examples.jsonl (missing)
+FAIL  data\processed\maud_examples.jsonl (missing)
+FAIL  data\processed\unified_examples.jsonl (missing)
+
+5 failure(s), 0 skipped
+EXIT=1  

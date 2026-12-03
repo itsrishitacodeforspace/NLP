@@ -1,0 +1,17 @@
+[
+  {
+    "file": "nda_contract_01_image_only.pdf",
+    "produced_clauses": "no",
+    "error": "DocumentParseError: Document has no extractable text. The document may be image-only (scanned); install tesseract-ocr for OCR support."
+  },
+  {
+    "file": "nda_contract_02_image_only.pdf",
+    "produced_clauses": "no",
+    "error": "DocumentParseError: Document has no extractable text. The document may be image-only (scanned); install tesseract-ocr for OCR support."
+  },
+  {
+    "file": "nda_contract_03_image_only.pdf",
+    "produced_clauses": "no",
+    "error": "DocumentParseError: Document has no extractable text. The document may be image-only (scanned); install tesseract-ocr for OCR support."
+  }
+]

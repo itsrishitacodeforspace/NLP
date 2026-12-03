@@ -1,0 +1,87 @@
+2026-12-03 12:28:21 | INFO     | app.core.logging:setup_logging:50 - Logging initialised at level INFO
+2026-12-03 12:28:21 | WARNING  | nlp.provenance:_log_entry:97 - PROVENANCE_ABSENT[artifact=cuad_keyword_bank.json;status=absent] path=None reason=artifact not present at load time
+2026-12-03 12:28:21 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_065821_70d96fc7e487_uncapped_liability_tp.txt (1 pages, 152 chars, method=text)
+2026-12-03 12:28:21 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract uncapped_liability_tp (152 chars)
+2026-12-03 12:28:21 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 2 clauses (long_threshold=2500)
+2026-12-03 12:28:21 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 2 clauses
+Some weights of BertForTokenClassification were not initialized from the model checkpoint at law-ai/InLegalBERT and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+2026-12-03 12:28:32 | INFO     | nlp.provenance:_log_entry:95 - PROVENANCE_UNVERIFIED[artifact=risk_classifier.7z;status=train-only-verified] path=C:\Users\RishitaB\OneDrive\Desktop\opencode\NLP\NLP\models\risk_classifier.joblib sha256=014592bd708a3fedc5fbd90a1931ad2c336b7538fff146e440624637855f46fc
+2026-12-03 12:28:33 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_065833_a9d2f932c7a1_auto_renewal_no_notice.txt (1 pages, 92 chars, method=text)
+2026-12-03 12:28:33 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract auto_renewal_no_notice (92 chars)
+2026-12-03 12:28:33 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 2 clauses (long_threshold=2500)
+2026-12-03 12:28:33 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 2 clauses
+2026-12-03 12:28:33 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_065833_6d60063e6f5e_auto_renewal_with_notice.txt (1 pages, 213 chars, method=text)
+2026-12-03 12:28:33 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract auto_renewal_with_notice (213 chars)
+2026-12-03 12:28:33 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 2 clauses (long_threshold=2500)
+2026-12-03 12:28:33 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 2 clauses
+2026-12-03 12:28:33 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_065833_5fe967d0e98c_foreign_gov_law.txt (1 pages, 152 chars, method=text)
+2026-12-03 12:28:33 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract foreign_gov_law (152 chars)
+2026-12-03 12:28:33 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 2 clauses (long_threshold=2500)
+2026-12-03 12:28:33 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 2 clauses
+2026-12-03 12:28:33 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_065833_e3edad4d5812_one_sided_termination.txt (1 pages, 119 chars, method=text)
+2026-12-03 12:28:33 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract one_sided_termination (119 chars)
+2026-12-03 12:28:33 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 2 clauses (long_threshold=2500)
+2026-12-03 12:28:33 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 2 clauses
+2026-12-03 12:28:33 | INFO     | app.services.analyzer:_augment_with_ml_risks:377 - ML risk classifier added 1 extra finding(s)
+2026-12-03 12:28:33 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_065833_9fb2cf46344a_broad_indemnity_tp.txt (1 pages, 130 chars, method=text)
+2026-12-03 12:28:33 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract broad_indemnity_tp (130 chars)
+2026-12-03 12:28:33 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 2 clauses (long_threshold=2500)
+2026-12-03 12:28:33 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 2 clauses
+2026-12-03 12:28:33 | INFO     | app.services.analyzer:_augment_with_ml_risks:377 - ML risk classifier added 1 extra finding(s)
+2026-12-03 12:28:33 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_065833_78b75f76701c_data_breach_tight.txt (1 pages, 118 chars, method=text)
+2026-12-03 12:28:33 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract data_breach_tight (118 chars)
+2026-12-03 12:28:33 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 2 clauses (long_threshold=2500)
+2026-12-03 12:28:33 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 2 clauses
+2026-12-03 12:28:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_065834_d79a8d0cdfdd_capped_liability_tn.txt (1 pages, 165 chars, method=text)
+2026-12-03 12:28:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract capped_liability_tn (165 chars)
+2026-12-03 12:28:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 2 clauses (long_threshold=2500)
+2026-12-03 12:28:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 2 clauses
+2026-12-03 12:28:34 | INFO     | app.services.analyzer:_augment_with_ml_risks:377 - ML risk classifier added 1 extra finding(s)
+2026-12-03 12:28:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_065834_713f4b6f7948_indemnity_direct_losses.txt (1 pages, 147 chars, method=text)
+2026-12-03 12:28:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract indemnity_direct_losses (147 chars)
+2026-12-03 12:28:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 2 clauses (long_threshold=2500)
+2026-12-03 12:28:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 2 clauses
+2026-12-03 12:28:34 | INFO     | app.services.analyzer:_augment_with_ml_risks:377 - ML risk classifier added 1 extra finding(s)
+2026-12-03 12:28:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_065834_d067f042d260_complete_contract.txt (1 pages, 360 chars, method=text)
+2026-12-03 12:28:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract complete_contract (360 chars)
+2026-12-03 12:28:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 5 clauses (long_threshold=2500)
+2026-12-03 12:28:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 5 clauses
+2026-12-03 12:28:34 | INFO     | app.services.analyzer:_augment_with_ml_risks:377 - ML risk classifier added 1 extra finding(s)
+2026-12-03 12:28:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_065834_1135305a37ab_stamp_tds_absent.txt (1 pages, 115 chars, method=text)
+2026-12-03 12:28:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract stamp_tds_absent (115 chars)
+2026-12-03 12:28:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 2 clauses (long_threshold=2500)
+2026-12-03 12:28:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 2 clauses
+2026-12-03 12:28:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_065834_48e98f8c1034_indemnity_narrow.txt (1 pages, 150 chars, method=text)
+2026-12-03 12:28:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract indemnity_narrow (150 chars)
+2026-12-03 12:28:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 2 clauses (long_threshold=2500)
+2026-12-03 12:28:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 2 clauses
+2026-12-03 12:28:34 | INFO     | app.services.analyzer:_augment_with_ml_risks:377 - ML risk classifier added 2 extra finding(s)
+2026-12-03 12:28:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_065834_176af1a57fcf_obligation_conditional.txt (1 pages, 174 chars, method=text)
+2026-12-03 12:28:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract obligation_conditional (174 chars)
+2026-12-03 12:28:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 2 clauses (long_threshold=2500)
+2026-12-03 12:28:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 2 clauses
+2026-12-03 12:28:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_065834_09d1e08b24ff_ambiguous_recipient.txt (1 pages, 125 chars, method=text)
+2026-12-03 12:28:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract ambiguous_recipient (125 chars)
+2026-12-03 12:28:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 2 clauses (long_threshold=2500)
+2026-12-03 12:28:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 2 clauses
+2026-12-03 12:28:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_065834_74968847dd61_liability_cap_in_crossref.txt (1 pages, 269 chars, method=text)
+2026-12-03 12:28:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract liability_cap_in_crossref (269 chars)
+2026-12-03 12:28:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:28:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+2026-12-03 12:28:35 | INFO     | app.services.analyzer:_augment_with_ml_risks:377 - ML risk classifier added 2 extra finding(s)
+2026-12-03 12:28:35 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_065835_aeeb1675ec42_obligation_passive.txt (1 pages, 132 chars, method=text)
+2026-12-03 12:28:35 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract obligation_passive (132 chars)
+2026-12-03 12:28:35 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 2 clauses (long_threshold=2500)
+2026-12-03 12:28:35 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 2 clauses
+2026-12-03 12:28:35 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_065835_84104b2b7186_stamp_tds_present_missed.txt (1 pages, 193 chars, method=text)
+2026-12-03 12:28:35 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract stamp_tds_present_missed (193 chars)
+2026-12-03 12:28:35 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 2 clauses (long_threshold=2500)
+2026-12-03 12:28:35 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 2 clauses
+cases=17 passing=16 known_limitations=0 regressions=1 resolved=0
+wrote reports\evaluations\synthetic_eval_results.md
+wrote reports\evaluations\synthetic_eval_results.json
+invariant model_findings_are_unverified: OK
+invariant clause_rule_findings_have_direct_span: OK
+invariant contract_level_findings_are_scoped_unverified: OK
+EXIT=1  

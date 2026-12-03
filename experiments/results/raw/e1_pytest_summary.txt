@@ -1,0 +1,32 @@
+total=573 passed=548 failed=12 errors=2 skipped=11 time_sec=114.5
+failing_or_erroring=14
+FAILED tests.test_evaluation_harness::test_no_unexpected_regressions :: AssertionError: unexpected evaluation failures (new regressions): ['complete_contract']
+assert {'complete_contract'} == 
+FAILED tests.test_evaluation_harness::test_known_limitations_match_declared :: AssertionError: declared known limitations [] != observed failing ['complete_contract']
+assert {'complete_contract'} == 
+FAILED tests.test_legal_nlp_benchmarks::test_config_defaults_use_indian_legal_backbones :: AssertionError: assert True is False
+ +  where True = Settings(app_name='BharatContract AI', app_env='development', data
+FAILED tests.test_legal_nlp_benchmarks::test_ml_adapters_degrade_gracefully_when_disabled :: AssertionError: assert ClassificationResult(labels=['Acceptance', 'Limitation of Liability', 'Termination'], confidence=
+FAILED tests.test_no_stale_duplicates::test_root_duplicates_are_identical_or_shimmed :: AssertionError: root duplicate(s) diverged from their committed nlp/ counterpart:
+  clause_classification/classifier_ml.
+FAILED tests.test_no_stale_duplicates::test_duplicate_inventory_is_complete :: AssertionError: new root duplicate(s) not registered in DUPLICATES:
+  clause_classification\__init__.py
+  clause_classif
+FAILED tests.test_pipeline_hardening::test_ocr_unavailable_warns_on_low_text_pages :: AssertionError: tesseract is expected to be absent here
+assert None is not None
+FAILED tests.test_realistic_fixtures::test_scanned_pdf_graceful_failure :: Failed: DID NOT RAISE <class 'app.core.exceptions.DocumentParseError'>
+FAILED tests.test_realistic_fixtures::test_large_txt_truncation_path :: AssertionError: expected truncation at 2000000, got 1981858
+assert 1981858 == 2000000
+ +  where 1981858 = ParsedDocument
+FAILED tests.test_regression_detector.TestRegressionDetector::test_cli_normal_clean_comparison_exits_0 :: UnicodeEncodeError: 'charmap' codec can't encode character '\u2705' in position 83: character maps to <undefined>
+FAILED tests.test_risk_model::test_weak_label_uses_rules_and_type_priors :: AssertionError: assert 'high' in {'low', 'medium'}
+ +  where 'high' = weak_label('The Provider shall indemnify the Custo
+ERROR tests.test_rules_vs_hybrid::test_script_runs_on_20_rows_and_writes_required_keys :: failed on setup with "AssertionError: expected data/processed/clause_classifier.csv in the repo
+assert False
+ +  where F
+ERROR tests.test_rules_vs_hybrid::test_honesty_banner_present_in_outputs :: failed on setup with "AssertionError: expected data/processed/clause_classifier.csv in the repo
+assert False
+ +  where F
+FAILED tests.test_zz_probe::test_probe :: AssertionError: ['C:\\Users\\RishitaB\\OneDrive\\Desktop\\opencode\\NLP\\NLP\
+  lp\\evaluation']
+assert '/marimo/nlp/nlp

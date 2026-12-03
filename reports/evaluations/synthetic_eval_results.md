@@ -5,10 +5,12 @@ Deterministic run of the synthetic corpus in `nlp/evaluation/cases.py` through t
 ## Summary
 
 - Cases: 17
-- Passing: 17
+- Passing: 16
 - Known limitations (declared, still failing): 0
-- Unexpected regressions: 0
+- Unexpected regressions: 1
 - Resolved limitations (declared but now passing): 0
+
+> REGRESSIONS: complete_contract
 
 ## Evidence-integrity invariants
 
@@ -21,22 +23,22 @@ Deterministic run of the synthetic corpus in `nlp/evaluation/cases.py` through t
 ### uncapped_liability_tp — PASS
 - Category: `risk_true_positive`
 - Expected: Explicit unlimited liability must be flagged as uncapped liability.
-- Observed rule findings: MISSING_CLAUSE_GOVERNING_LAW, MISSING_CLAUSE_TERMINATION, RISK_DISPUTE_001, RISK_LIABILITY_001, RISK_STAMP_001
+- Observed rule findings: RISK_DISPUTE_001, RISK_LIABILITY_001, RISK_STAMP_001
 
 ### auto_renewal_no_notice — PASS
 - Category: `risk_true_positive`
 - Expected: Auto-renewal with no notice period is a high-severity lock-in risk.
-- Observed rule findings: MISSING_CLAUSE_GOVERNING_LAW, MISSING_CLAUSE_LIMITATION_OF_LIABILITY, MISSING_CLAUSE_TERMINATION, RISK_DISPUTE_001, RISK_RENEWAL_001, RISK_STAMP_001
+- Observed rule findings: MISSING_CLAUSE_GOVERNING_LAW, RISK_DISPUTE_001, RISK_LIABILITY_002, RISK_RENEWAL_001, RISK_STAMP_001
 
 ### auto_renewal_with_notice — PASS
 - Category: `risk_severity_calibration`
 - Expected: Auto-renewal WITH a clearly stated 60-day non-renewal notice in the same clause should be medium severity, not high (the lock-in risk is reduced).
-- Observed rule findings: MISSING_CLAUSE_GOVERNING_LAW, MISSING_CLAUSE_LIMITATION_OF_LIABILITY, MISSING_CLAUSE_TERMINATION, RISK_DISPUTE_001, RISK_RENEWAL_001, RISK_STAMP_001
+- Observed rule findings: MISSING_CLAUSE_GOVERNING_LAW, MISSING_CLAUSE_LIMITATION_OF_LIABILITY, RISK_DISPUTE_001, RISK_RENEWAL_001, RISK_STAMP_001
 
 ### foreign_gov_law — PASS
 - Category: `risk_true_positive`
 - Expected: Foreign governing law in an Indian-jurisdiction contract is flagged.
-- Observed rule findings: MISSING_CLAUSE_LIMITATION_OF_LIABILITY, MISSING_CLAUSE_TERMINATION, RISK_GOV_001, RISK_STAMP_001
+- Observed rule findings: MISSING_CLAUSE_TERMINATION, RISK_GOV_001, RISK_LIABILITY_002, RISK_STAMP_001
 
 ### one_sided_termination — PASS
 - Category: `risk_true_positive`
@@ -46,32 +48,34 @@ Deterministic run of the synthetic corpus in `nlp/evaluation/cases.py` through t
 ### broad_indemnity_tp — PASS
 - Category: `risk_true_positive`
 - Expected: Indemnity covering 'any and all claims from any cause whatsoever' is broad.
-- Observed rule findings: MISSING_CLAUSE_GOVERNING_LAW, MISSING_CLAUSE_TERMINATION, ML_RISK_001, RISK_DISPUTE_001, RISK_INDEMNITY_001, RISK_S124_001, RISK_STAMP_001
+- Observed rule findings: MISSING_CLAUSE_GOVERNING_LAW, ML_RISK_001, RISK_DISPUTE_001, RISK_INDEMNITY_001, RISK_S124_001, RISK_STAMP_001
 
 ### data_breach_tight — PASS
 - Category: `risk_true_positive`
 - Expected: A <=24h breach-notification window is flagged as operationally tight.
-- Observed rule findings: MISSING_CLAUSE_GOVERNING_LAW, MISSING_CLAUSE_TERMINATION, RISK_DATA_001, RISK_DISPUTE_001, RISK_LIABILITY_002, RISK_STAMP_001, RISK_TDS_001
+- Observed rule findings: MISSING_CLAUSE_GOVERNING_LAW, MISSING_CLAUSE_TERMINATION, RISK_DATA_001, RISK_DISPUTE_001, RISK_LIABILITY_002, RISK_STAMP_001
 
 ### capped_liability_tn — PASS
 - Category: `risk_true_negative`
 - Expected: A stated liability cap must NOT raise an uncapped/missing-cap finding.
-- Observed rule findings: MISSING_CLAUSE_GOVERNING_LAW, MISSING_CLAUSE_TERMINATION, ML_RISK_001, RISK_DISPUTE_001, RISK_STAMP_001
+- Observed rule findings: MISSING_CLAUSE_TERMINATION, ML_RISK_001, RISK_DISPUTE_001, RISK_STAMP_001
 
 ### indemnity_direct_losses — PASS
 - Category: `risk_true_negative`
 - Expected: Indemnity expressly covering direct losses/breach must not raise S124.
-- Observed rule findings: MISSING_CLAUSE_GOVERNING_LAW, MISSING_CLAUSE_TERMINATION, ML_RISK_001, RISK_DISPUTE_001, RISK_INDEMNITY_001, RISK_STAMP_001
+- Observed rule findings: MISSING_CLAUSE_GOVERNING_LAW, ML_RISK_001, RISK_DISPUTE_001, RISK_INDEMNITY_001, RISK_STAMP_001
 
-### complete_contract — PASS
+### complete_contract — REGRESSION
 - Category: `risk_true_negative`
 - Expected: A contract with governing law, termination and a liability cap must not raise the keyword-based missing-clause or liability findings.
-- Observed rule findings: ML_RISK_001, RISK_DISPUTE_001, RISK_STAMP_001, RISK_TDS_001
+- Observed rule findings: ML_RISK_001, RISK_DISPUTE_001, RISK_LIABILITY_002, RISK_STAMP_001, RISK_TDS_001
+- Deviations from expected:
+    - expected rule RISK_LIABILITY_002 absent, but it fired (false positive)
 
 ### stamp_tds_absent — PASS
 - Category: `uncertain_legal_conclusion`
 - Expected: Absent stamp-duty/TDS language must surface as 'not found - verify' review prompts (unverified), never as a confirmed violation.
-- Observed rule findings: MISSING_CLAUSE_GOVERNING_LAW, MISSING_CLAUSE_LIMITATION_OF_LIABILITY, MISSING_CLAUSE_TERMINATION, RISK_DISPUTE_001, RISK_STAMP_001, RISK_TDS_001
+- Observed rule findings: MISSING_CLAUSE_GOVERNING_LAW, RISK_DISPUTE_001, RISK_STAMP_001, RISK_TDS_001
 
 ### indemnity_narrow — PASS
 - Category: `uncertain_legal_conclusion`
@@ -81,24 +85,24 @@ Deterministic run of the synthetic corpus in `nlp/evaluation/cases.py` through t
 ### obligation_conditional — PASS
 - Category: `conditions_and_exceptions`
 - Expected: A conditional payment duty must capture both its condition and its exception.
-- Observed rule findings: MISSING_CLAUSE_GOVERNING_LAW, MISSING_CLAUSE_LIMITATION_OF_LIABILITY, MISSING_CLAUSE_TERMINATION, RISK_DISPUTE_001, RISK_STAMP_001, RISK_TDS_001
+- Observed rule findings: MISSING_CLAUSE_GOVERNING_LAW, RISK_DISPUTE_001, RISK_LIABILITY_002, RISK_STAMP_001, RISK_TDS_001
 
 ### ambiguous_recipient — PASS
 - Category: `party_beneficiary_ambiguity`
 - Expected: A statute reference is not a party; the recipient must stay None, not fabricated.
-- Observed rule findings: MISSING_CLAUSE_GOVERNING_LAW, MISSING_CLAUSE_LIMITATION_OF_LIABILITY, MISSING_CLAUSE_TERMINATION, RISK_DISPUTE_001, RISK_STAMP_001
+- Observed rule findings: MISSING_CLAUSE_LIMITATION_OF_LIABILITY, MISSING_CLAUSE_TERMINATION, RISK_DISPUTE_001, RISK_STAMP_001
 
 ### liability_cap_in_crossref — PASS
 - Category: `cross_reference_resolution`
 - Expected: A liability cap stated in a cross-referenced clause (7.4) should prevent a 'missing cap' finding on clause 7.1.
-- Observed rule findings: MISSING_CLAUSE_GOVERNING_LAW, MISSING_CLAUSE_TERMINATION, ML_RISK_001, RISK_DISPUTE_001, RISK_STAMP_001
+- Observed rule findings: ML_RISK_001, RISK_DISPUTE_001, RISK_STAMP_001
 
 ### obligation_passive — PASS
 - Category: `passive_voice`
 - Expected: A passive duty ('shall be encrypted by the Processor within twenty-four (24) hours') should recover the by-agent as obligor and the 24h deadline.
-- Observed rule findings: MISSING_CLAUSE_GOVERNING_LAW, MISSING_CLAUSE_LIMITATION_OF_LIABILITY, MISSING_CLAUSE_TERMINATION, RISK_DATA_001, RISK_DISPUTE_001, RISK_STAMP_001, RISK_TDS_001
+- Observed rule findings: MISSING_CLAUSE_TERMINATION, RISK_DATA_001, RISK_DISPUTE_001, RISK_LIABILITY_002, RISK_STAMP_001
 
 ### stamp_tds_present_missed — PASS
 - Category: `detection_recall_gap`
 - Expected: 'duly stamped paper' and 'deduction of tax at source' are present, so the stamp/TDS 'not found' prompts should NOT fire.
-- Observed rule findings: MISSING_CLAUSE_GOVERNING_LAW, MISSING_CLAUSE_LIMITATION_OF_LIABILITY, MISSING_CLAUSE_TERMINATION, RISK_DISPUTE_001
+- Observed rule findings: MISSING_CLAUSE_GOVERNING_LAW, MISSING_CLAUSE_TERMINATION, RISK_DISPUTE_001, RISK_LIABILITY_002

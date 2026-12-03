@@ -6,8 +6,6 @@
       "status": "pass",
       "known_limitation": null,
       "observed_rule_ids": [
-        "MISSING_CLAUSE_GOVERNING_LAW",
-        "MISSING_CLAUSE_TERMINATION",
         "RISK_DISPUTE_001",
         "RISK_LIABILITY_001",
         "RISK_STAMP_001"
@@ -21,9 +19,8 @@
       "known_limitation": null,
       "observed_rule_ids": [
         "MISSING_CLAUSE_GOVERNING_LAW",
-        "MISSING_CLAUSE_LIMITATION_OF_LIABILITY",
-        "MISSING_CLAUSE_TERMINATION",
         "RISK_DISPUTE_001",
+        "RISK_LIABILITY_002",
         "RISK_RENEWAL_001",
         "RISK_STAMP_001"
       ],
@@ -37,7 +34,6 @@
       "observed_rule_ids": [
         "MISSING_CLAUSE_GOVERNING_LAW",
         "MISSING_CLAUSE_LIMITATION_OF_LIABILITY",
-        "MISSING_CLAUSE_TERMINATION",
         "RISK_DISPUTE_001",
         "RISK_RENEWAL_001",
         "RISK_STAMP_001"
@@ -50,9 +46,9 @@
       "status": "pass",
       "known_limitation": null,
       "observed_rule_ids": [
-        "MISSING_CLAUSE_LIMITATION_OF_LIABILITY",
         "MISSING_CLAUSE_TERMINATION",
         "RISK_GOV_001",
+        "RISK_LIABILITY_002",
         "RISK_STAMP_001"
       ],
       "failures": []
@@ -79,7 +75,6 @@
       "known_limitation": null,
       "observed_rule_ids": [
         "MISSING_CLAUSE_GOVERNING_LAW",
-        "MISSING_CLAUSE_TERMINATION",
         "ML_RISK_001",
         "RISK_DISPUTE_001",
         "RISK_INDEMNITY_001",
@@ -99,8 +94,7 @@
         "RISK_DATA_001",
         "RISK_DISPUTE_001",
         "RISK_LIABILITY_002",
-        "RISK_STAMP_001",
-        "RISK_TDS_001"
+        "RISK_STAMP_001"
       ],
       "failures": []
     },
@@ -110,7 +104,6 @@
       "status": "pass",
       "known_limitation": null,
       "observed_rule_ids": [
-        "MISSING_CLAUSE_GOVERNING_LAW",
         "MISSING_CLAUSE_TERMINATION",
         "ML_RISK_001",
         "RISK_DISPUTE_001",
@@ -125,7 +118,6 @@
       "known_limitation": null,
       "observed_rule_ids": [
         "MISSING_CLAUSE_GOVERNING_LAW",
-        "MISSING_CLAUSE_TERMINATION",
         "ML_RISK_001",
         "RISK_DISPUTE_001",
         "RISK_INDEMNITY_001",
@@ -136,15 +128,18 @@
     {
       "case_id": "complete_contract",
       "category": "risk_true_negative",
-      "status": "pass",
+      "status": "fail",
       "known_limitation": null,
       "observed_rule_ids": [
         "ML_RISK_001",
         "RISK_DISPUTE_001",
+        "RISK_LIABILITY_002",
         "RISK_STAMP_001",
         "RISK_TDS_001"
       ],
-      "failures": []
+      "failures": [
+        "expected rule RISK_LIABILITY_002 absent, but it fired (false positive)"
+      ]
     },
     {
       "case_id": "stamp_tds_absent",
@@ -153,8 +148,6 @@
       "known_limitation": null,
       "observed_rule_ids": [
         "MISSING_CLAUSE_GOVERNING_LAW",
-        "MISSING_CLAUSE_LIMITATION_OF_LIABILITY",
-        "MISSING_CLAUSE_TERMINATION",
         "RISK_DISPUTE_001",
         "RISK_STAMP_001",
         "RISK_TDS_001"
@@ -183,9 +176,8 @@
       "known_limitation": null,
       "observed_rule_ids": [
         "MISSING_CLAUSE_GOVERNING_LAW",
-        "MISSING_CLAUSE_LIMITATION_OF_LIABILITY",
-        "MISSING_CLAUSE_TERMINATION",
         "RISK_DISPUTE_001",
+        "RISK_LIABILITY_002",
         "RISK_STAMP_001",
         "RISK_TDS_001"
       ],
@@ -197,7 +189,6 @@
       "status": "pass",
       "known_limitation": null,
       "observed_rule_ids": [
-        "MISSING_CLAUSE_GOVERNING_LAW",
         "MISSING_CLAUSE_LIMITATION_OF_LIABILITY",
         "MISSING_CLAUSE_TERMINATION",
         "RISK_DISPUTE_001",
@@ -211,8 +202,6 @@
       "status": "pass",
       "known_limitation": null,
       "observed_rule_ids": [
-        "MISSING_CLAUSE_GOVERNING_LAW",
-        "MISSING_CLAUSE_TERMINATION",
         "ML_RISK_001",
         "RISK_DISPUTE_001",
         "RISK_STAMP_001"
@@ -225,13 +214,11 @@
       "status": "pass",
       "known_limitation": null,
       "observed_rule_ids": [
-        "MISSING_CLAUSE_GOVERNING_LAW",
-        "MISSING_CLAUSE_LIMITATION_OF_LIABILITY",
         "MISSING_CLAUSE_TERMINATION",
         "RISK_DATA_001",
         "RISK_DISPUTE_001",
-        "RISK_STAMP_001",
-        "RISK_TDS_001"
+        "RISK_LIABILITY_002",
+        "RISK_STAMP_001"
       ],
       "failures": []
     },
@@ -242,9 +229,9 @@
       "known_limitation": null,
       "observed_rule_ids": [
         "MISSING_CLAUSE_GOVERNING_LAW",
-        "MISSING_CLAUSE_LIMITATION_OF_LIABILITY",
         "MISSING_CLAUSE_TERMINATION",
-        "RISK_DISPUTE_001"
+        "RISK_DISPUTE_001",
+        "RISK_LIABILITY_002"
       ],
       "failures": []
     }
@@ -268,9 +255,11 @@
   ],
   "summary": {
     "cases": 17,
-    "passing": 17,
+    "passing": 16,
     "known_limitations": [],
-    "regressions": [],
+    "regressions": [
+      "complete_contract"
+    ],
     "resolved": []
   }
 }
