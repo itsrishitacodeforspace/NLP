@@ -1,0 +1,20 @@
+[
+  {
+    "file": "nda_contract_01_image_only.pdf",
+    "produced_clauses": "yes",
+    "clause_count": 23,
+    "chars_in_clauses": 6599
+  },
+  {
+    "file": "nda_contract_02_image_only.pdf",
+    "produced_clauses": "yes",
+    "clause_count": 23,
+    "chars_in_clauses": 6572
+  },
+  {
+    "file": "nda_contract_03_image_only.pdf",
+    "produced_clauses": "yes",
+    "clause_count": 24,
+    "chars_in_clauses": 6559
+  }
+]

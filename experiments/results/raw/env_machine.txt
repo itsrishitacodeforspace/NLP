@@ -1,0 +1,8 @@
+Commit: 4e03e16a73e815f26386df0f937b1c01fe490c1c 
+CPU: AMD Ryzen 9 8940HX with Radeon Graphics 
+RAM: 15.2 GB 
+OS: Microsoft Windows 11 Home 
+Python 3.12.14 (main, Aug 14 2026, 15:40:22) [MSC v.1944 64 bit (AMD64)]
+uv 0.12.5 (210d1f678 2026-08-14 x86_64-pc-windows-msvc)
+'tesseract' is not recognized as an internal or external command,
+operable program or batch file.

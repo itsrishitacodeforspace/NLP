@@ -1,0 +1,26 @@
+2026-12-03 12:44:49 | INFO     | app.core.logging:setup_logging:50 - Logging initialised at level INFO
+2026-12-03 12:44:49 | WARNING  | nlp.provenance:_log_entry:97 - PROVENANCE_ABSENT[artifact=cuad_keyword_bank.json;status=absent] path=None reason=artifact not present at load time
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+2026-12-03 12:44:50 | WARNING  | app.services.parser:_ocr_pdf_page:335 - OCR failed for page 1: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-03 12:44:50 | WARNING  | app.services.parser:_ocr_pdf_page:335 - OCR failed for page 2: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-03 12:44:50 | WARNING  | app.services.parser:_ocr_pdf_page:335 - OCR failed for page 3: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-03 12:44:51 | WARNING  | app.services.parser:_ocr_pdf_page:335 - OCR failed for page 1: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-03 12:44:51 | WARNING  | app.services.parser:_ocr_pdf_page:335 - OCR failed for page 2: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-03 12:44:51 | WARNING  | app.services.parser:_ocr_pdf_page:335 - OCR failed for page 3: tesseract is not installed or it's not in your PATH. See README file for more information.
+{"file": "nda_contract_01_image_only.pdf", "produced_clauses": "no", "error": "DocumentParseError: Document has no extractable text. The document may be image-only (scanned); install tesseract-ocr for OCR support."}
+2026-12-03 12:44:51 | WARNING  | app.services.parser:_ocr_pdf_page:335 - OCR failed for page 1: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-03 12:44:51 | WARNING  | app.services.parser:_ocr_pdf_page:335 - OCR failed for page 2: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-03 12:44:52 | WARNING  | app.services.parser:_ocr_pdf_page:335 - OCR failed for page 3: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-03 12:44:52 | WARNING  | app.services.parser:_ocr_pdf_page:335 - OCR failed for page 1: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-03 12:44:52 | WARNING  | app.services.parser:_ocr_pdf_page:335 - OCR failed for page 2: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-03 12:44:52 | WARNING  | app.services.parser:_ocr_pdf_page:335 - OCR failed for page 3: tesseract is not installed or it's not in your PATH. See README file for more information.
+{"file": "nda_contract_02_image_only.pdf", "produced_clauses": "no", "error": "DocumentParseError: Document has no extractable text. The document may be image-only (scanned); install tesseract-ocr for OCR support."}
+2026-12-03 12:44:52 | WARNING  | app.services.parser:_ocr_pdf_page:335 - OCR failed for page 1: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-03 12:44:53 | WARNING  | app.services.parser:_ocr_pdf_page:335 - OCR failed for page 2: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-03 12:44:53 | WARNING  | app.services.parser:_ocr_pdf_page:335 - OCR failed for page 3: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-03 12:44:53 | WARNING  | app.services.parser:_ocr_pdf_page:335 - OCR failed for page 1: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-03 12:44:53 | WARNING  | app.services.parser:_ocr_pdf_page:335 - OCR failed for page 2: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-12-03 12:44:53 | WARNING  | app.services.parser:_ocr_pdf_page:335 - OCR failed for page 3: tesseract is not installed or it's not in your PATH. See README file for more information.
+{"file": "nda_contract_03_image_only.pdf", "produced_clauses": "no", "error": "DocumentParseError: Document has no extractable text. The document may be image-only (scanned); install tesseract-ocr for OCR support."}
+ANALYSE_DONE
+EXIT=0  

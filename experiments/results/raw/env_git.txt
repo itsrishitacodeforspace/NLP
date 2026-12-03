@@ -1,0 +1,2 @@
+4e03e16a73e815f26386df0f937b1c01fe490c1c
+4e03e16a73e815f26386df0f937b1c01fe490c1c 2026-12-03 11:50:57 +0530 docs(readme): document optional OCR install and Windows NODE_ENV gotchas

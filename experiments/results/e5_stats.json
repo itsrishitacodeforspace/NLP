@@ -1,0 +1,10 @@
+{
+  "n": 240,
+  "errors": 0,
+  "mean_sec": 0.1228,
+  "median_sec": 0.098,
+  "p95_sec": 0.1067,
+  "max_sec": 5.7914,
+  "min_sec": 0.0941,
+  "total_sum_sec": 29.48
+}

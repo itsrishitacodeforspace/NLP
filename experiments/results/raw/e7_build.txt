@@ -1,0 +1,6 @@
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+{"file": "nda_contract_01.txt", "pdf": "experiments\\results\\raw\\e7_pdfs\\nda_contract_01_image_only.pdf", "source_chars": 6633, "ocr_chars": 6639, "levenshtein": 84, "cer": 0.013, "cer_whitespace_normalized": 0.003, "pages": 3}
+{"file": "nda_contract_02.txt", "pdf": "experiments\\results\\raw\\e7_pdfs\\nda_contract_02_image_only.pdf", "source_chars": 6601, "ocr_chars": 6610, "levenshtein": 78, "cer": 0.012, "cer_whitespace_normalized": 0.002, "pages": 3}
+{"file": "nda_contract_03.txt", "pdf": "experiments\\results\\raw\\e7_pdfs\\nda_contract_03_image_only.pdf", "source_chars": 6596, "ocr_chars": 6599, "levenshtein": 92, "cer": 0.014, "cer_whitespace_normalized": 0.005, "pages": 3}
+BUILD_DONE
+EXIT=0  

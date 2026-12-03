@@ -1,0 +1,16 @@
+2026-12-03 12:40:56 | INFO     | app.core.logging:setup_logging:50 - Logging initialised at level INFO
+2026-12-03 12:40:56 | WARNING  | nlp.provenance:_log_entry:97 - PROVENANCE_ABSENT[artifact=cuad_keyword_bank.json;status=absent] path=None reason=artifact not present at load time
+usage: eval_rules_vs_hybrid.py [-h] [--csv CSV] [--sample SAMPLE]
+                               [--skip-risk-delta] [--out-json OUT_JSON]
+                               [--out-md OUT_MD] [--out-risk-md OUT_RISK_MD]
+
+Rules-only vs hybrid classifier comparison
+
+options:
+  -h, --help            show this help message and exit
+  --csv CSV
+  --sample SAMPLE       max rows to evaluate (0 = all)
+  --skip-risk-delta
+  --out-json OUT_JSON
+  --out-md OUT_MD
+  --out-risk-md OUT_RISK_MD

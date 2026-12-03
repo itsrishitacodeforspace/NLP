@@ -1,0 +1,25 @@
+2026-12-03 12:44:49 | INFO     | app.core.logging:setup_logging:50 - Logging initialised at level INFO
+2026-12-03 12:44:49 | WARNING  | nlp.provenance:_log_entry:97 - PROVENANCE_ABSENT[artifact=cuad_keyword_bank.json;status=absent] path=None reason=artifact not present at load time
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+2026-12-03 12:44:54 | INFO     | app.services.parser:parse_document:122 - Parsed nda_contract_01_image_only.pdf (3 pages, 6643 chars, method=ocr)
+2026-12-03 12:44:54 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e7_nda_contract_01_image_only (6643 chars)
+2026-12-03 12:44:54 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 23 clauses (long_threshold=2500)
+2026-12-03 12:44:54 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 23 clauses
+2026-12-03 12:44:54 | INFO     | nlp.provenance:_log_entry:95 - PROVENANCE_UNVERIFIED[artifact=tfidf_classifier.7z;status=train-only-verified] path=C:\Users\RishitaB\OneDrive\Desktop\opencode\NLP\NLP\models\tfidf_classifier.joblib sha256=ef8b0167d31187f86e17aa1f6d8f9e6e181f57aaecdc8cbc7513f3c32cf5742c
+2026-12-03 12:45:00 | INFO     | nlp.provenance:_log_entry:95 - PROVENANCE_UNVERIFIED[artifact=risk_classifier.7z;status=train-only-verified] path=C:\Users\RishitaB\OneDrive\Desktop\opencode\NLP\NLP\models\risk_classifier.joblib sha256=014592bd708a3fedc5fbd90a1931ad2c336b7538fff146e440624637855f46fc
+2026-12-03 12:45:00 | INFO     | app.services.analyzer:_augment_with_ml_risks:377 - ML risk classifier added 5 extra finding(s)
+{"file": "nda_contract_01_image_only.pdf", "produced_clauses": "yes", "clause_count": 23, "chars_in_clauses": 6599}
+2026-12-03 12:45:05 | INFO     | app.services.parser:parse_document:122 - Parsed nda_contract_02_image_only.pdf (3 pages, 6616 chars, method=ocr)
+2026-12-03 12:45:05 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e7_nda_contract_02_image_only (6616 chars)
+2026-12-03 12:45:05 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 23 clauses (long_threshold=2500)
+2026-12-03 12:45:05 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 23 clauses
+2026-12-03 12:45:05 | INFO     | app.services.analyzer:_augment_with_ml_risks:377 - ML risk classifier added 5 extra finding(s)
+{"file": "nda_contract_02_image_only.pdf", "produced_clauses": "yes", "clause_count": 23, "chars_in_clauses": 6572}
+2026-12-03 12:45:09 | INFO     | app.services.parser:parse_document:122 - Parsed nda_contract_03_image_only.pdf (3 pages, 6605 chars, method=ocr)
+2026-12-03 12:45:09 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e7_nda_contract_03_image_only (6605 chars)
+2026-12-03 12:45:09 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 24 clauses (long_threshold=2500)
+2026-12-03 12:45:09 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 24 clauses
+2026-12-03 12:45:09 | INFO     | app.services.analyzer:_augment_with_ml_risks:377 - ML risk classifier added 5 extra finding(s)
+{"file": "nda_contract_03_image_only.pdf", "produced_clauses": "yes", "clause_count": 24, "chars_in_clauses": 6559}
+ANALYSE_DONE
+EXIT=0  

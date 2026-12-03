@@ -1,0 +1,54 @@
+2026-12-03 12:33:28 | INFO     | app.core.logging:setup_logging:50 - Logging initialised at level INFO
+2026-12-03 12:33:28 | WARNING  | nlp.provenance:_log_entry:97 - PROVENANCE_ABSENT[artifact=cuad_keyword_bank.json;status=absent] path=None reason=artifact not present at load time
+2026-12-03 12:33:28 | INFO     | app.services.parser:parse_document:122 - Parsed sample_msa.txt (2 pages, 2846 chars, method=text)
+2026-12-03 12:33:28 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract demo_msa (2846 chars)
+2026-12-03 12:33:28 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 12 clauses (long_threshold=2500)
+2026-12-03 12:33:28 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 12 clauses
+2026-12-03 12:33:28 | INFO     | nlp.provenance:_log_entry:95 - PROVENANCE_UNVERIFIED[artifact=tfidf_classifier.7z;status=train-only-verified] path=C:\Users\RishitaB\OneDrive\Desktop\opencode\NLP\NLP\models\tfidf_classifier.joblib sha256=ef8b0167d31187f86e17aa1f6d8f9e6e181f57aaecdc8cbc7513f3c32cf5742c
+2026-12-03 12:33:34 | INFO     | nlp.provenance:_log_entry:95 - PROVENANCE_UNVERIFIED[artifact=risk_classifier.7z;status=train-only-verified] path=C:\Users\RishitaB\OneDrive\Desktop\opencode\NLP\NLP\models\risk_classifier.joblib sha256=014592bd708a3fedc5fbd90a1931ad2c336b7538fff146e440624637855f46fc
+2026-12-03 12:33:34 | INFO     | app.services.analyzer:_augment_with_ml_risks:377 - ML risk classifier added 1 extra finding(s)
+{
+  "title": "Sample Msa",
+  "parties": [
+    "DTwelve Accommodations Private Limited",
+    "Bluepeak Technologies Limited"
+  ],
+  "effective_date": "15 April 2024",
+  "governing_law": "governed by the laws of India",
+  "arbitration_seat": "Singapore",
+  "stamp_duty_mentioned": false,
+  "tds_mentioned": false,
+  "gstin_mentioned": false,
+  "risk_score": 100.0,
+  "risk_level": "critical",
+  "clauses": 12,
+  "obligations": 13,
+  "top_risks": [
+    {
+      "severity": "medium",
+      "name": "Automatic renewal",
+      "explanation": "Contract auto-renews unless timely notice is given."
+    },
+    {
+      "severity": "high",
+      "name": "Broad indemnification",
+      "explanation": "Indemnification is broader than standard third-party claims."
+    },
+    {
+      "severity": "critical",
+      "name": "Uncapped liability",
+      "explanation": "Liability is uncapped or explicitly unlimited."
+    },
+    {
+      "severity": "medium",
+      "name": "Very tight breach-notification window",
+      "explanation": "A breach notification window of \u226424h may be operationally difficult."
+    },
+    {
+      "severity": "high",
+      "name": "Arbitration seat vs. venue mismatch",
+      "explanation": "Seat is foreign while venue is in India. Per *BALCO*/*BGS SGS*, Indian courts cannot intervene in purely foreign-seated arbitrations."
+    }
+  ]
+}
+EXIT=0  

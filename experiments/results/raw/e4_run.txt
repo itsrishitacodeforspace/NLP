@@ -1,0 +1,20 @@
+2026-12-03 12:41:25 | INFO     | app.core.logging:setup_logging:50 - Logging initialised at level INFO
+2026-12-03 12:41:25 | WARNING  | nlp.provenance:_log_entry:97 - PROVENANCE_ABSENT[artifact=cuad_keyword_bank.json;status=absent] path=None reason=artifact not present at load time
+Traceback (most recent call last):
+  File "C:\Users\RishitaB\OneDrive\Desktop\opencode\NLP\NLP\scripts\eval_rules_vs_hybrid.py", line 466, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\RishitaB\OneDrive\Desktop\opencode\NLP\NLP\scripts\eval_rules_vs_hybrid.py", line 446, in main
+    report = build_report(Path(args.csv), args.sample or None, started)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RishitaB\OneDrive\Desktop\opencode\NLP\NLP\scripts\eval_rules_vs_hybrid.py", line 123, in build_report
+    all_rows = load_rows(csv_path)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RishitaB\OneDrive\Desktop\opencode\NLP\NLP\scripts\eval_rules_vs_hybrid.py", line 54, in load_rows
+    with csv_path.open(encoding="utf-8", newline="") as fh:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RishitaB\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data\\processed\\clause_classifier.csv'
+EXIT=1  

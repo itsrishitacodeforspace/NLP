@@ -1,0 +1,207 @@
+2026-12-03 12:40:28 | INFO     | app.core.logging:setup_logging:50 - Logging initialised at level INFO
+2026-12-03 12:40:28 | WARNING  | nlp.provenance:_log_entry:97 - PROVENANCE_ABSENT[artifact=cuad_keyword_bank.json;status=absent] path=None reason=artifact not present at load time
+2026-12-03 12:40:28 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071028_f50cec6e8c61_e3_variant_00.txt (1 pages, 261 chars, method=text)
+2026-12-03 12:40:28 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_variant_00 (261 chars)
+2026-12-03 12:40:28 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:28 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+2026-12-03 12:40:28 | INFO     | nlp.provenance:_log_entry:95 - PROVENANCE_UNVERIFIED[artifact=tfidf_classifier.7z;status=train-only-verified] path=C:\Users\RishitaB\OneDrive\Desktop\opencode\NLP\NLP\models\tfidf_classifier.joblib sha256=ef8b0167d31187f86e17aa1f6d8f9e6e181f57aaecdc8cbc7513f3c32cf5742c
+2026-12-03 12:40:33 | INFO     | nlp.provenance:_log_entry:95 - PROVENANCE_UNVERIFIED[artifact=risk_classifier.7z;status=train-only-verified] path=C:\Users\RishitaB\OneDrive\Desktop\opencode\NLP\NLP\models\risk_classifier.joblib sha256=014592bd708a3fedc5fbd90a1931ad2c336b7538fff146e440624637855f46fc
+variant[00] fired=False triggers=[]
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_55c05b23dea6_e3_variant_01.txt (1 pages, 281 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_variant_01 (281 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+variant[01] fired=False triggers=[]
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_fec11810a9d8_e3_variant_02.txt (1 pages, 273 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_variant_02 (273 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+variant[02] fired=False triggers=[]
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_2c5e140d841f_e3_variant_03.txt (1 pages, 292 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_variant_03 (292 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+variant[03] fired=False triggers=[]
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_b819f66524d8_e3_variant_04.txt (1 pages, 282 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_variant_04 (282 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+variant[04] fired=False triggers=[]
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_f9a50a870e24_e3_variant_05.txt (1 pages, 273 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_variant_05 (273 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+variant[05] fired=False triggers=[]
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_605b5a77de01_e3_variant_06.txt (1 pages, 278 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_variant_06 (278 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+variant[06] fired=False triggers=[]
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_a808b7fd7d67_e3_variant_07.txt (1 pages, 271 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_variant_07 (271 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+variant[07] fired=False triggers=[]
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_bd4a53e800a0_e3_variant_08.txt (1 pages, 277 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_variant_08 (277 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+variant[08] fired=False triggers=[]
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_bb8ac73d28db_e3_variant_09.txt (1 pages, 272 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_variant_09 (272 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+variant[09] fired=False triggers=[]
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_39cd574ffaf6_e3_variant_10.txt (1 pages, 267 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_variant_10 (267 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+variant[10] fired=False triggers=[]
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_14d7b86d1d6d_e3_variant_11.txt (1 pages, 286 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_variant_11 (286 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+variant[11] fired=False triggers=[]
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_5a757ba70474_e3_variant_12.txt (1 pages, 285 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_variant_12 (285 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+variant[12] fired=False triggers=[]
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_289995f426dd_e3_variant_13.txt (1 pages, 272 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_variant_13 (272 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+variant[13] fired=False triggers=[]
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_c791d6dba497_e3_variant_14.txt (1 pages, 269 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_variant_14 (269 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+variant[14] fired=False triggers=[]
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_43d341b65a3a_e3_variant_15.txt (1 pages, 291 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_variant_15 (291 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+variant[15] fired=False triggers=[]
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_146497facd0e_e3_variant_16.txt (1 pages, 284 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_variant_16 (284 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+variant[16] fired=False triggers=[]
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_672b3320f244_e3_variant_17.txt (1 pages, 280 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_variant_17 (280 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+variant[17] fired=False triggers=[]
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_e83a30a0845d_e3_variant_18.txt (1 pages, 280 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_variant_18 (280 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+variant[18] fired=False triggers=[]
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_509c56e06179_e3_variant_19.txt (1 pages, 281 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_variant_19 (281 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+variant[19] fired=False triggers=[]
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_35d472e0bf8c_e3_control_00.txt (1 pages, 291 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_control_00 (291 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+control[00] fired=True triggers=['unlimited liability']
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_c7a474bd0578_e3_control_01.txt (1 pages, 300 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_control_01 (300 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+control[01] fired=True triggers=['unlimited liability']
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_d3e5ec4adeaf_e3_control_02.txt (1 pages, 286 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_control_02 (286 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+control[02] fired=True triggers=['unlimited liability']
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_5d9c53af9129_e3_control_03.txt (1 pages, 290 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_control_03 (290 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+control[03] fired=True triggers=['without limitation of liability']
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_ed97f022ee67_e3_control_04.txt (1 pages, 291 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_control_04 (291 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+control[04] fired=True triggers=['without limitation of liability']
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_63124a43402e_e3_control_05.txt (1 pages, 300 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_control_05 (300 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+control[05] fired=True triggers=['without limitation of liability']
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_c7d568ecdc6e_e3_control_06.txt (1 pages, 290 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_control_06 (290 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+control[06] fired=True triggers=['no limitation on liability']
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_a5b1225c8828_e3_control_07.txt (1 pages, 302 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_control_07 (302 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+control[07] fired=True triggers=['no limitation on liability']
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_693ba30d4714_e3_control_08.txt (1 pages, 293 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_control_08 (293 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+control[08] fired=True triggers=['no limitation on liability']
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_7d6e2b549948_e3_control_09.txt (1 pages, 288 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_control_09 (288 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+control[09] fired=True triggers=['shall be liable for all damages']
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_72304b390901_e3_control_10.txt (1 pages, 289 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_control_10 (289 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+control[10] fired=True triggers=['shall be liable for all damages']
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_37d475fb6f90_e3_control_11.txt (1 pages, 293 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_control_11 (293 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+control[11] fired=True triggers=['shall be liable for all damages']
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_41fd7d9f8853_e3_control_12.txt (1 pages, 295 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_control_12 (295 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+control[12] fired=True triggers=['liable for any and all damages']
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_124ab97dbe31_e3_control_13.txt (1 pages, 298 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_control_13 (298 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+control[13] fired=True triggers=['liable for any and all damages']
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_b7ca20314105_e3_control_14.txt (1 pages, 294 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_control_14 (294 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+control[14] fired=True triggers=['liable for any and all damages']
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_5d6ed6166f68_e3_control_15.txt (1 pages, 288 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_control_15 (288 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+control[15] fired=True triggers=['fully liable']
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_fb27284ea276_e3_control_16.txt (1 pages, 284 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_control_16 (284 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+control[16] fired=True triggers=['fully liable']
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_99e8a6136615_e3_control_17.txt (1 pages, 289 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_control_17 (289 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+control[17] fired=True triggers=['fully liable']
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_cb02e4fb45cd_e3_control_18.txt (1 pages, 281 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_control_18 (281 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+control[18] fired=True triggers=['fully liable']
+2026-12-03 12:40:34 | INFO     | app.services.parser:parse_document:122 - Parsed c_20261203_071034_65c58ffead72_e3_control_19.txt (1 pages, 297 chars, method=text)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:119 - Analysing contract e3_control_19 (297 chars)
+2026-12-03 12:40:34 | INFO     | app.services.segmenter:segment_clauses:108 - Segmented 3 clauses (long_threshold=2500)
+2026-12-03 12:40:34 | INFO     | app.services.analyzer:_analyse:123 - Segmented into 3 clauses
+control[19] fired=True triggers=['unlimited liability']
+SUMMARY {"variant": {"n": 20, "fired": 0, "recall": 0.0}, "control": {"n": 20, "fired": 20, "recall": 1.0}}
+chart written
+EXIT=0  
