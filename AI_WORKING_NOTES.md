@@ -363,3 +363,74 @@ docker compose -f docker/docker-compose.yml up --build   # full stack
   failure only); pdfplumber cosmetic mid-word breaks (documented).
 - Full report: reports/engineering/autonomous_execution_20261103.md.
   No push; no history rewrite; sync.log preserved.
+
+### 2026-12-03 (local setup & run on Windows)
+- Environment: Windows (OneDrive path), uv 0.12.5, CPython 3.12.14,
+  Node v24.16.0, npm 11.13.0.
+- `uv sync --extra dev` exit 0 — 123 packages into `.venv`.
+- Backend: `uv run --no-project python -m uvicorn app.main:app --reload
+  --port 8000` (background) — `/healthz` returns status ok,
+  neo4j:false (graceful-degradation mode as designed),
+  auth_enabled:false, provenance block present
+  (cuad_keyword_bank.json status=absent).
+- ROOT CAUSE FOUND: machine has global `NODE_ENV=production`. Effects:
+  (1) `npm install` silently omitted devDependencies (audited 91 pkgs);
+  (2) `next dev` rendered HTTP 500 with
+  `ModuleParseError: Unexpected character '@'` on `@tailwind base` —
+  `next-flight-css-loader` (node_modules/next/dist/build/webpack/
+  loaders/next-flight-css-loader.js line 48) returns raw CSS when
+  `process.env.NODE_ENV === "production"`, so webpack parses unprocessed
+  Tailwind directives. Verified via `echo %NODE_ENV%` → `production`.
+- Fix (per-invocation, no global env changed, no repo files touched):
+  `set NODE_ENV=development&& npm install` (617 pkgs, full tree) and
+  `set NODE_ENV=development&& npm run dev` for the frontend. Any future
+  `npm install`/`npm run dev|build` on this machine must override
+  NODE_ENV or devDependencies/CSS toolchain break again.
+- Verified live: frontend `GET /` 200, `GET /corpus` 200, Next rewrite
+  proxy `GET /api/v1/contracts/samples?limit=1` returns corpus metadata
+  (240 synthetic contracts, 8 categories) through :3000 → :8000.
+- npm audit (full tree): 20 vulnerabilities (9 moderate, 7 high,
+  4 critical) — NOT fixed (dependency changes need explicit approval).
+- No repo code/config modified this session; servers left running
+  (backend task s0p73lhw :8000, frontend task s2v2o8tl :3000).
+
+### 2026-12-03 (review finding panel fix + push)
+- UI bug: FindingDetail panel on /contracts/[id]/review did not scroll
+  and stayed a constant size. ROOT CAUSE: wrapper div had
+  `lg:max-h-[calc(100vh-6rem)]` but no definite height, so the card's
+  `h-full` resolved to auto and `overflow-y-auto` on CardContent never
+  activated; width was fixed `lg:w-[400px]`.
+- FIX (user-approved, user-verified in browser):
+  - finding-detail.tsx: Card `flex h-full max-h-[calc(100vh-6rem)]
+    min-h-0 flex-col` — max-h on the flex container makes the existing
+    `flex-1 min-h-0 overflow-y-auto` CardContent scroll internally and
+    track viewport height at every breakpoint.
+  - review-workspace.tsx: width `lg:w-[32vw] lg:min-w-[360px]
+    lg:max-w-[520px]` (+ min-w-0) — scales with the window.
+- REGRESSION TEST added: frontend/e2e/review-panel.spec.ts (opt-in
+  RUN_E2E_BACKEND suite, mirrors backend.spec.ts skip conventions;
+  uploads a no-stamp contract, asserts internal scroll, viewport fit,
+  and height/width tracking across 3 viewport sizes). NOT yet executed
+  locally — Playwright browsers are not installed (install requires
+  user approval).
+- Verification evidence: tsc --noEmit exit 0; next lint clean; vitest
+  136 passed / 6 skipped (opt-in) / 0 failed; `next build` exit 0
+  (11 routes). Live check done BY THE USER in their browser (per their
+  instruction: never launch Chrome/browser automation myself — ask the
+  user to open and check).
+- INCIDENT: ran `npm run build` while `next dev` was running — the
+  build clobbered frontend/.next and the dev server started 500ing with
+  "Cannot find module './200.js'". Fixed by killing dev server,
+  rmdir .next, restart. LESSON: never run next build against a live
+  dev server's .next.
+- NODE_ENV=production (machine-global) gotchas confirmed: `next dev`
+  and `npm install`/`npm run test` need NODE_ENV overridden or cleared;
+  `next build` needs it UNSET (setting development mixes dev/prod
+  React runtimes and breaks prerender with "useContext of null").
+- UNCOMMITTED BY DESIGN: frontend/package.json + package-lock.json show
+  `@types/node` `^22.13.0` → `22.20.7` (lockfile 22.20.5 → 22.20.7).
+  Appeared during setup; not attributable to any command run this
+  session. Left uncommitted for the user to decide (commit or discard).
+- tmp/ scratch kept in-repo per preference: panel-check-contract.txt,
+  cdp-panel-check.mjs (unused after user took over verification),
+  chrome-cdp-profile/.
