@@ -89,7 +89,7 @@ export function FindingDetail({ risk, onGoToClause, hasRisks }: FindingDetailPro
   const evidenceUnbound = risk.evidence_status === 'unverified' || risk.evidence_status === 'unavailable';
 
   return (
-    <Card className="flex h-full min-h-0 flex-col">
+    <Card className="flex h-full max-h-[calc(100vh-6rem)] min-h-0 flex-col">
       <CardHeader className="space-y-2.5">
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="font-display text-lg font-semibold leading-tight tracking-tight">{risk.name}</h2>
