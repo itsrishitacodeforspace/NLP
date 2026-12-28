@@ -184,7 +184,7 @@ npm run e2e                   # Playwright (dev server started automatically)
 | Symptom | Cause / fix |
 |---|---|
 | "Cannot reach the backend" on upload or job list | Backend not running, or `BACKEND_URL` wrong. Check `curl $BACKEND/healthz`. |
-| Port 3000 / 8000 already in use | Pick another port and update `BACKEND_URL` / `npm run dev -p`. In this env, :8000 is an unrelated proxy — use :8010. |
+| Port 3000 / 8000 already in use | Pick another port and update `BACKEND_URL` / `npm run dev -p`. |
 | Upload works but UI says "auth disabled" after enabling auth | The frontend discovers auth state from `/auth/me` on load — hard-refresh after changing backend env. |
 | **409** on reading a contract's summary/risks/obligations | The analysis is still running (or failed). The UI should poll the **job**, not the sub-resource; a 409 means "try the job". |
 | **404** on a contract you just uploaded | 404 is overloaded: unknown ID **and** row-level-security scoped-out both return 404 (by design, no existence leak). With auth on, check the owner. |
@@ -195,9 +195,7 @@ npm run e2e                   # Playwright (dev server started automatically)
 
 From `CAPABILITY_MATRIX.md` (verified against the live OpenAPI spec):
 
-- **No demo endpoint.** There is no "run demo" API; the upload form is the
-  demo path. The sample file `data/raw/sample_msa.txt` is NOT exposed by the
-  API, so the frontend cannot fetch it.
+- **Synthetic sample corpus API.** `GET /api/v1/contracts/samples`, `GET /api/v1/contracts/samples/{sample_id}`, and `POST /api/v1/contracts/samples/{sample_id}/analyze` serve and analyze the 240 curated synthetic contracts shown on `/corpus`. `data/raw/sample_msa.txt` itself is not exposed over HTTP (use `/corpus` or upload a local file).
 - **No comparison endpoint.** Contract comparison is computed **client-side**
   (fetch both contracts' data and diff with the `diff`/jsdiff package).
 - **Graph fallback.** `GET /graph/{contract_id}` uses Neo4j when available;

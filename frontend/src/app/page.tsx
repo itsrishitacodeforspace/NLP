@@ -81,7 +81,7 @@ export default function HomePage() {
   return (
     <div className="space-y-11">
       {/* Hero — asymmetric, serif-led, no gradient. */}
-      <header className="grid gap-8 pb-9 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-12">
+      <header className="grid gap-8 pb-6 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-12">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
             § Contract intelligence

@@ -7,10 +7,10 @@
 - **Name:** BharatContract AI
 - **Description:** Legal Contract Intelligence — Indian-context risk-aware clause extraction & obligation tracker
 - **Languages:** Python, Markdown, YAML, JSON, TOML, Dockerfile, HTML, CSV, TXT (plus config/unknown)
-- **Frameworks:** FastAPI, Streamlit, SQLAlchemy, Alembic, Celery, Neo4j, PostgreSQL, Pydantic, Uvicorn, Pytest
+- **Frameworks:** FastAPI, Next.js 14 ("Redline"), SQLAlchemy, Alembic, Celery, Neo4j, PostgreSQL, Pydantic, Uvicorn, Pytest
 - **Scale:** 278 files; 680 graph nodes (90 files, 349 functions, 47 classes); 969 edges; 10 architectural layers.
 
-BharatContract AI is an end-to-end contract intelligence platform tuned for the Indian legal context while remaining useful for global cross-border agreements. It uploads contracts (PDF/DOCX/TXT with OCR fallback), segments clauses, classifies them (rule-based + TF-IDF, optional DeBERTa-v3), extracts entities (parties, dates, CIN/PAN/GSTIN, INR amounts, notice periods, jurisdictions, arbitration seats), detects obligations (subject/action/object/deadline), and scores risk via an Indian-statutory-aware playbook (stamp duty, arbitration seat/venue mismatch, §124 indemnity gap, foreign governing law, TDS/GST) plus global rules. Results persist to Neo4j (graph) + PostgreSQL (metadata) and are visualised in a Streamlit dashboard.
+BharatContract AI is an end-to-end contract intelligence platform tuned for the Indian legal context while remaining useful for global cross-border agreements. It uploads contracts (PDF/DOCX/TXT with OCR fallback), segments clauses, classifies them (rule-based + TF-IDF, optional DeBERTa-v3), extracts entities (parties, dates, CIN/PAN/GSTIN, INR amounts, notice periods, jurisdictions, arbitration seats), detects obligations (subject/action/object/deadline), and scores risk via an Indian-statutory-aware playbook (stamp duty, arbitration seat/venue mismatch, §124 indemnity gap, foreign governing law, TDS/GST) plus global rules. Results persist to Neo4j (graph) + PostgreSQL (metadata) and are visualised in the Next.js 14 ("Redline") web frontend.
 
 ## Architecture Layers
 

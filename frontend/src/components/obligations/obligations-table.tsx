@@ -283,7 +283,7 @@ function SortHeader({
 }) {
   return (
     <th className="px-3 py-2 font-medium">
-      <button type="button" onClick={onClick} className="inline-flex items-center gap-1 hover:text-foreground">
+      <button type="button" onClick={onClick} className="inline-flex items-center gap-1 uppercase hover:text-foreground">
         {label}
         {active ? (
           dir === 'asc' ? (

@@ -1,16 +1,14 @@
 'use client';
 
 import * as React from 'react';
-import { FileSearch, GitBranch, RefreshCw } from 'lucide-react';
+import { FileSearch, RefreshCw } from 'lucide-react';
 
 import { PageTitle, SectionHeading } from '@/components/editorial';
 import { Disclaimer } from '@/components/layout/disclaimer';
 import { GraphCanvas } from '@/components/graph/graph-canvas';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Separator } from '@/components/ui/separator';
-import { EmptyState, ErrorState, LoadingState } from '@/components/ui/state';
+import { EmptyState, ErrorState } from '@/components/ui/state';
 import { useGraph, useRecentContracts } from '@/features/analysis/use-analysis';
 import { isApiError } from '@/lib/api/errors';
 import type { JobInfo } from '@/types';
@@ -121,7 +119,7 @@ export default function GraphExplorerPage() {
         </div>
       </section>
 
-      <main>
+      <div>
         {graph.isLoading ? (
           <GraphCanvas skeletonOnly />
         ) : graph.isError ? (
@@ -155,7 +153,7 @@ export default function GraphExplorerPage() {
         ) : (
           <GraphCanvas snapshot={graph.data} isLoading={false} />
         )}
-      </main>
+      </div>
 
       <Disclaimer />
     </div>

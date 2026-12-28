@@ -137,7 +137,7 @@ export function GraphCanvas({ snapshot, isLoading = false, skeletonOnly = false 
               onEdgesChange={onEdgesChange}
               nodeTypes={nodeTypes}
               fitView
-              fitViewOptions={{ padding: 0.15, minZoom: 0.6, maxZoom: 1 }}
+              fitViewOptions={{ padding: 0.2, minZoom: 0.15, maxZoom: 1 }}
               minZoom={0.15}
               maxZoom={2}
               onNodeClick={onNodeClick}

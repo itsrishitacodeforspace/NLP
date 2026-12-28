@@ -115,7 +115,7 @@ export default function JobPage() {
         <CardContent className="space-y-6">
           <div>
             <div className="mb-2 flex items-baseline justify-between text-xs text-muted-foreground">
-              <span>Reported progress (no interpolation)</span>
+              <span>Pipeline progress</span>
               <span>{Math.round(job.progress * 100)}%</span>
             </div>
             <Progress value={job.progress} label={jobStageLabel(job.status, job.message)} />

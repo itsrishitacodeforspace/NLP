@@ -29,6 +29,7 @@ import {
   LoadingState,
 } from '@/components/ui/state';
 import { Separator } from '@/components/ui/separator';
+import { PageTitle } from '@/components/editorial';
 import { Disclaimer } from '@/components/layout/disclaimer';
 import { RiskGauge, SeverityBadge, SourceBadge } from '@/components/risks/badges';
 import { useContractSummary, useRisks } from '@/features/analysis/use-analysis';
@@ -92,10 +93,10 @@ function ScoreBreakdownCard({
       <CardContent className="space-y-4">
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {terms.map(({ term, value }) => (
-            <div key={term} className="rounded-md border bg-muted/30 px-3 py-2">
+            <div key={term} className="border bg-muted/30 px-3 py-2">
               <div className="text-xs text-muted-foreground">{BREAKDOWN_TERM_LABEL[term] ?? term}</div>
-              <div className={cn('text-lg font-semibold', value < 0 && 'text-muted-foreground')}>
-                {value > 0 && term === 'top' ? value : value}
+              <div className={cn('text-lg font-semibold tabular-nums', value < 0 && 'text-muted-foreground')}>
+                {value}
               </div>
             </div>
           ))}
@@ -192,11 +193,11 @@ function CategoryBreakdown({ risks }: { risks: RiskFlag[] }) {
         {groups.length === 0 ? (
           <EmptyState title="No categories" description="Nothing to group yet." />
         ) : (
-          <div className="h-56 w-full">
+          <div style={{ height: Math.max(224, data.length * 28) }} className="w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data} layout="vertical" margin={{ left: 8, right: 40 }}>
                 <XAxis type="number" hide />
-                <YAxis type="category" dataKey="name" width={130} tickLine={false} axisLine={false} tick={{ fontSize: 12 }} />
+                <YAxis type="category" dataKey="name" width={140} interval={0} tickLine={false} axisLine={false} tick={{ fontSize: 12 }} />
                 <Tooltip cursor={{ fill: 'rgba(0,0,0,0.04)' }} />
                 <Bar dataKey="count" name="Findings" fill="#7b1e28" className="fill-primary" barSize={16}>
                   <LabelList
@@ -322,7 +323,7 @@ function ReviewChecklist({ risks }: { risks: RiskFlag[] }) {
               const isChecked = checked.has(id);
               return (
                 <li key={id}>
-                  <label className="flex cursor-pointer items-start gap-2.5 rounded-md border px-3 py-2 hover:bg-muted/40">
+                  <label className="flex cursor-pointer items-start gap-2.5 border px-3 py-2 hover:bg-muted/40">
                     <input
                       type="checkbox"
                       checked={isChecked}
@@ -375,7 +376,7 @@ function FindingsBySeverity({ risks, contractId }: { risks: RiskFlag[]; contract
         ) : (
           <div className="space-y-3">
             {ordered.map(({ sev, items }) => (
-              <div key={sev} className="rounded-md border">
+              <div key={sev} className="border">
                 <button
                   type="button"
                   onClick={() => setOpen((p) => ({ ...p, [sev]: !p[sev] }))}
@@ -450,7 +451,7 @@ function ComplianceGrid({ contractId }: { contractId: string }) {
           {indicators.map((ind) => {
             const style = COMPLIANCE_STATUS_STYLE[ind.status];
             return (
-              <div key={ind.label} title={ind.note} className={cn('flex items-center justify-between gap-2 rounded-md border px-3 py-2', style.chip)}>
+              <div key={ind.label} title={ind.note} className={cn('flex items-center justify-between gap-2 border px-3 py-2', style.chip)}>
                 <span className="text-sm">{ind.label}</span>
                 <span className={cn('text-xs font-medium', style.text)}>{ind.status}</span>
               </div>
@@ -501,15 +502,19 @@ export default function RisksPage() {
 
   return (
     <div className="space-y-6">
-      <header className="space-y-1">
-        <h1 className="font-display text-2xl font-semibold tracking-tight">Risk dashboard</h1>
-        <p className="text-sm text-muted-foreground">
-          {summary.title}
-          {summary.parties && summary.parties.length > 0 ? (
-            <> · {summary.parties.join(' · ')}</>
-          ) : null}
-        </p>
-      </header>
+      <PageTitle
+        kicker="Analytics"
+        title="Risk dashboard"
+        meta={
+          summary.parties && summary.parties.length > 0
+            ? `${summary.title} · ${summary.parties.join(' · ')}`
+            : summary.title
+        }
+      >
+        <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+          {pluralize(risks.length, 'finding')}
+        </span>
+      </PageTitle>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card>

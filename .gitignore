@@ -62,6 +62,7 @@ models/*.7z
 
 # Agent session dumps (large, non-source)
 command-code-session-*
+.commandcode/
 
 # Backup files
 *.bak

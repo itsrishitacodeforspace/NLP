@@ -348,6 +348,7 @@ export function ClauseDocument({
           return (
             <section
               key={clause.clause_id}
+              id={`clause-${clause.clause_id}`}
               ref={(el) => registerClauseEl(clause.clause_id, el)}
               data-clause-id={clause.clause_id}
               className={cn(

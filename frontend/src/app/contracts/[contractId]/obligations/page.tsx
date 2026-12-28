@@ -12,12 +12,12 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/state';
+import { PageTitle } from '@/components/editorial';
 import { Disclaimer } from '@/components/layout/disclaimer';
 import { ObligationsTable } from '@/components/obligations/obligations-table';
 import { ObligationsTimeline } from '@/components/obligations/obligations-timeline';
 import { useContractSummary, useObligations } from '@/features/analysis/use-analysis';
 import { pluralize } from '@/lib/format';
-import { cn } from '@/lib/utils';
 
 type View = 'table' | 'timeline';
 
@@ -52,21 +52,22 @@ export default function ObligationsPage() {
 
   return (
     <div className="space-y-6">
-      <header className="space-y-1">
-        <h1 className="font-display text-2xl font-semibold tracking-tight">Obligation tracker</h1>
-        <p className="text-sm text-muted-foreground">
-          {summary?.title ?? contractId}
-          {summary?.parties && summary.parties.length > 0 ? (
-            <> · {summary.parties.join(' · ')}</>
-          ) : null}
-          {typeof summary?.obligation_count === 'number' ? (
-            <span className="text-muted-foreground"> · {pluralize(obligations.length, 'obligation')}</span>
-          ) : null}
-        </p>
-      </header>
+      <PageTitle
+        kicker="Tracker"
+        title="Obligation tracker"
+        meta={
+          summary?.parties && summary.parties.length > 0
+            ? `${summary.title} · ${summary.parties.join(' · ')}`
+            : summary?.title ?? contractId
+        }
+      >
+        <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+          {pluralize(obligations.length, 'obligation')}
+        </span>
+      </PageTitle>
 
       {/* View toggle */}
-      <div className="inline-flex rounded-lg border p-0.5">
+      <div className="inline-flex border border-border bg-card p-0.5">
         {(
           [
             { id: 'table', label: 'Table', icon: LayoutGrid },

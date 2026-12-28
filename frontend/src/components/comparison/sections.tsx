@@ -2,7 +2,6 @@
 
 import * as React from 'react';
 import { Plus, Minus, Pencil, Check } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { SeverityBadge } from '@/components/risks/badges';
@@ -50,7 +49,7 @@ export function ClauseDiffCard({ match }: { match: ClauseMatch }) {
     );
 
   return (
-    <div className="rounded-lg border bg-card">
+    <div className="border bg-card">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -67,22 +66,22 @@ export function ClauseDiffCard({ match }: { match: ClauseMatch }) {
         <div className="border-t px-4 py-3">
           {match.a && match.b ? (
             <div className="grid gap-4 lg:grid-cols-2">
-              <div className="rounded-md bg-muted/30 p-3">
+              <div className="bg-muted/30 p-3">
                 <p className="mb-1.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">A</p>
                 {match.kind === 'modified' ? <TextDiff a={match.a.text} b={match.b.text} /> : <p className="whitespace-pre-wrap break-words text-xs">{match.a.text}</p>}
               </div>
-              <div className="rounded-md bg-muted/30 p-3">
+              <div className="bg-muted/30 p-3">
                 <p className="mb-1.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">B</p>
                 <p className="whitespace-pre-wrap break-words text-xs">{match.b.text}</p>
               </div>
             </div>
           ) : match.a ? (
-            <div className="rounded-md bg-destructive/5 p-3">
+            <div className="bg-destructive/5 p-3">
               <p className="mb-1.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">Only in A</p>
               <p className="whitespace-pre-wrap break-words text-xs">{match.a.text}</p>
             </div>
           ) : match.b ? (
-            <div className="rounded-md bg-risk-low/10 p-3">
+            <div className="bg-risk-low/10 p-3">
               <p className="mb-1.5 text-[10px] font-medium uppercase tracking-wide text-risk-low">Only in B</p>
               <p className="whitespace-pre-wrap break-words text-xs">{match.b.text}</p>
             </div>
@@ -98,7 +97,7 @@ export function RiskList({ risks, emptyLabel }: { risks: RiskFlag[]; emptyLabel:
   return (
     <ul className="space-y-2">
       {risks.map((r) => (
-        <li key={r.risk_id} className="flex items-start justify-between gap-3 rounded-md border bg-card p-3">
+        <li key={r.risk_id} className="flex items-start justify-between gap-3 border bg-card p-3">
           <div className="min-w-0">
             <p className="text-sm font-medium">{r.name}</p>
             <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">{r.rule_id}{r.clause_id ? ` · ${r.clause_id}` : ' · contract-level'}</p>
@@ -115,7 +114,7 @@ export function ObligationList({ obligations, side }: { obligations: Obligation[
   return (
     <ul className="space-y-2">
       {obligations.map((o) => (
-        <li key={`${side}-${o.obligation_id}`} className="rounded-md border bg-card p-3 text-sm">
+        <li key={`${side}-${o.obligation_id}`} className="border bg-card p-3 text-sm">
           <div className="flex items-center gap-2">
             <Badge variant="outline" className="text-[11px]">{o.obligation_type}</Badge>
             {o.subject ? <span className="text-xs text-muted-foreground">{o.subject}</span> : null}

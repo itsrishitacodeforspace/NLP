@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { AlertTriangle, GitCompareArrows, Info } from 'lucide-react';
+import { AlertTriangle, GitCompareArrows } from 'lucide-react';
 
 import { PageTitle, SectionHeading } from '@/components/editorial';
 import { Disclaimer } from '@/components/layout/disclaimer';
@@ -12,9 +12,7 @@ import {
   SectionCard,
 } from '@/components/comparison/sections';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Separator } from '@/components/ui/separator';
 import { EmptyState, LoadingState } from '@/components/ui/state';
 import { SeverityBadge } from '@/components/risks/badges';
 import {
@@ -116,7 +114,7 @@ function ContractSummaryRow({ data, id }: { data: ReturnType<typeof useContractD
     const detail =
       errors.find((e) => isApiError(e))?.message ?? 'some data was empty or failed to load';
     return (
-      <div className="flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/5 p-3 text-sm">
+      <div className="flex items-start gap-2 border border-destructive/40 bg-destructive/5 p-3 text-sm">
         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" aria-hidden />
         <div>
           <p className="font-medium text-destructive">Data unavailable or incomplete for {id}</p>
@@ -133,7 +131,7 @@ function ContractSummaryRow({ data, id }: { data: ReturnType<typeof useContractD
     return <p className="text-xs text-muted-foreground">Incomplete data.</p>;
   }
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-md border bg-card p-3 text-sm">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border bg-card p-3 text-sm">
       <span className="font-medium">{s.title}</span>
       <span className="font-mono text-xs text-muted-foreground">{s.contract_id}</span>
       <SeverityBadge severity={s.overall_risk_level} />
@@ -272,11 +270,11 @@ export default function ComparePage() {
             title={`Clause differences (${result.matches.length} total)`}
             description="Matched by section number, then heading, then ordinal position. Added/removed/modified shown in full; unchanged collapsed to a count."
           >
-            <div className="flex flex-wrap gap-2 text-xs">
-              <span className="rounded-full bg-risk-low/15 px-2.5 py-1 text-risk-low">+{result.counts.added} added in B</span>
-              <span className="rounded-full bg-destructive/10 px-2.5 py-1 text-destructive">−{result.counts.removed} removed in B</span>
-              <span className="rounded-full bg-secondary px-2.5 py-1">~{result.counts.modified} modified</span>
-              <span className="rounded-full bg-muted px-2.5 py-1 text-muted-foreground">={result.counts.unchanged} unchanged</span>
+            <div className="flex flex-wrap gap-2 font-mono text-[11px]">
+              <span className="border border-risk-low/30 bg-risk-low/10 px-2 py-0.5 text-risk-low">+{result.counts.added} added in B</span>
+              <span className="border border-destructive/30 bg-destructive/10 px-2 py-0.5 text-destructive">−{result.counts.removed} removed in B</span>
+              <span className="border border-border bg-secondary px-2 py-0.5">~{result.counts.modified} modified</span>
+              <span className="border border-border bg-muted px-2 py-0.5 text-muted-foreground">={result.counts.unchanged} unchanged</span>
             </div>
             <div className="space-y-2">
               {result.matches
@@ -285,7 +283,7 @@ export default function ComparePage() {
                   <ClauseDiffCard key={`${m.a?.clause_id ?? 'a'}-${m.b?.clause_id ?? 'b'}-${i}`} match={m} />
                 ))}
               {unchangedMatches.length > 0 ? (
-                <details className="rounded-md border px-3 py-2 text-sm">
+                <details className="border px-3 py-2 text-sm">
                   <summary className="cursor-pointer text-xs text-muted-foreground">
                     {unchangedMatches.length} unchanged clauses (expand)
                   </summary>
@@ -318,7 +316,7 @@ export default function ComparePage() {
                 <h4 className="text-xs font-medium text-muted-foreground">Severity changes (same rule in both, different severity)</h4>
                 <ul className="space-y-2">
                   {result.risks.severityChanges.map((c) => (
-                    <li key={`${c.ruleId}-${c.clauseId ?? ''}`} className="flex items-center justify-between gap-3 rounded-md border bg-card p-3">
+                    <li key={`${c.ruleId}-${c.clauseId ?? ''}`} className="flex items-center justify-between gap-3 border bg-card p-3">
                       <div className="min-w-0">
                         <p className="text-sm font-medium">{c.name}</p>
                         <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">{c.ruleId}{c.clauseId ? ` · ${c.clauseId}` : ''}</p>
@@ -360,7 +358,7 @@ export default function ComparePage() {
             ) : (
               <ul className="space-y-2">
                 {result.conflicts.map((c, i) => (
-                  <li key={i} className="rounded-md border border-risk-medium/40 bg-risk-medium/10 p-3 text-sm">
+                  <li key={i} className="border border-risk-medium/40 bg-risk-medium/10 p-3 text-sm">
                     <div className="flex items-start gap-2">
                       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-risk-medium" aria-hidden />
                       <div className="min-w-0 flex-1">
