@@ -226,26 +226,17 @@ Playwright end-to-end tests are available via `RUN_E2E_BACKEND=1 npm --prefix fr
 
 ---
 
-## Repository Structure
+## Where Things Live
 
-```text
-app/                  FastAPI server (api/, core/, db/, models/, services/, utils/)
-nlp/                  Domain NLP pipeline (clause_classification/, context/, datasets/,
-                      evaluation/, ner/, nli/, obligation_extraction/, risk_scoring/,
-                      provenance.py, taxonomy.py)
-frontend/             Next.js 14 ("Redline") App Router UI, tests/, e2e/
-data/
-  raw/                6 bundled synthetic sample agreements
-  fake_contracts/     240 generated synthetic Indian contracts + contracts_index.json
-  datasets/           CUAD / MAUD source corpora
-  processed/          Train-only processed corpora + SHA-256 *.manifest.json files
-models/               Bundled .7z classifier archives + PROVENANCE_STATUS.json
-scripts/              Demo, corpus generation, provenance, evaluation & training CLIs
-tests/                Unit, integration, security, leakage & duplicate-sync tests
-docker/               Dockerfile & docker-compose.yml (Neo4j, PostgreSQL, Redis, FastAPI)
-docs/                 Architecture, API/config, evaluation docs & screenshots
-reports/evaluations/  Recorded evaluation and benchmark reports
-```
+If you want to explore the code, here is where the main pieces sit:
+
+- **Backend API (`app/`):** The FastAPI server, routes, auth/RBAC, background job runner, database connectors (PostgreSQL and Neo4j), and the pipeline orchestrator.
+- **NLP Pipeline (`nlp/`):** Clause classification, cross-reference resolution, Indian regulatory and OpenNyAI-aligned NER, obligation extraction, rule-based risk scoring, ContractNLI checks, provenance verification, and the shared 26-label taxonomy.
+- **Web Frontend (`frontend/`):** The Next.js 14 ("Redline") interface along with its Vitest unit tests and Playwright end-to-end specs.
+- **Sample Data & Corpora (`data/`):** Six bundled sample contracts (`raw/`), 240 generated synthetic Indian contracts (`fake_contracts/`), source CUAD/MAUD datasets (`datasets/`), and generated train-only files with SHA-256 manifests (`processed/`).
+- **Models (`models/`):** The bundled TF-IDF clause classifier and risk-booster archives alongside `PROVENANCE_STATUS.json`.
+- **Scripts & Tests (`scripts/`, `tests/`):** Helper CLIs for demos, corpus generation, provenance checks, training, and evaluation, plus the pytest suites.
+- **Infrastructure & Docs (`docker/`, `docs/`, `reports/`):** Docker Compose setup, deeper technical guides, application screenshots, and saved evaluation reports.
 
 ---
 
@@ -258,3 +249,7 @@ reports/evaluations/  Recorded evaluation and benchmark reports
 ## Legal Disclaimer
 
 **BharatContract AI provides automated contract analysis strictly for informational purposes and does not constitute legal advice.** Risk scores are ordinal prioritization heuristics derived from rule triggers — never probabilities or compliance verdicts. Always have a qualified Indian advocate or legal counsel review agreements before signing or relying on them.
+
+---
+
+*Built during our 5th semester for the NLP course by [KumarSrinidhi](https://github.com/KumarSrinidhi) and [itsrishitacodeforspace](https://github.com/itsrishitacodeforspace).*
